@@ -713,6 +713,10 @@
         <input type="checkbox" id="apAgree">
         <span>개인정보 수집·이용에 동의합니다. (항목: 성함, 연락처, 나이 · 목적: 참여 및 입금 확인 · 보유: 참여 후 7일 이내 삭제)</span>
       </label>
+      <label class="ap-agree">
+        <input type="checkbox" id="apMkt">
+        <span>(선택) 다음 파티·시음회 소식과 재참여·친구 동반 할인 혜택을 문자·카카오톡으로 받겠습니다. (항목: 성함, 연락처 · 목적: 행사 안내 및 혜택 홍보 · 보유: 동의 철회 시 또는 마지막 참여 후 2년까지 · 동의하지 않아도 신청할 수 있고, 언제든 수신 거부할 수 있어요)</span>
+      </label>
 
       <div class="ap-err" id="apErr"></div>
       <button type="button" class="ap-submit" id="apSubmit">신청 완료하기</button>
@@ -871,9 +875,10 @@
       err.textContent = '';
 
       var person = [name, birth, gender].concat(f.job ? [job] : []).join(' / ');
+      var mkt = $('apMkt').checked;
       var body = new URLSearchParams();
       body.append(f.f.agree, '동의');
-      body.append(f.f.person, person);
+      body.append(f.f.person, person + (mkt ? ' / 홍보수신동의' : ''));
       body.append(f.f.phone, phone);
       body.append(f.f.session, session);
       body.append(f.f.count, f.countMap ? f.countMap[count] : count);
@@ -885,7 +890,7 @@
         .then(function(){
           var formType = f === FORMS.party ? 'party' : (f === FORMS.sogaeting ? 'sogaeting' : 'tasting');
           var src = {}; try { src = JSON.parse(sessionStorage.getItem('ws_src') || '{}'); } catch (e) {}
-          try { if (window.gtag) gtag('event', 'signup_submit', { form_type: formType, session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
+          try { if (window.gtag) gtag('event', 'signup_submit', { form_type: formType, marketing_opt_in: mkt ? 'yes' : 'no', session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
           try { if (window.fbq) fbq('track', 'Lead', { content_category: formType, content_name: session.slice(0,100) }); } catch (e) {}
           $('apSum').innerHTML = '<b>' + session.replace(/</g,'&lt;') + '</b><br>' + person.replace(/</g,'&lt;') + ' · ' + count;
           $('apFormView').hidden = true; $('apDoneView').hidden = false;
