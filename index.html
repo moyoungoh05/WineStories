@@ -174,6 +174,7 @@
   .session-desc{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
   .session-meta{ font-size:11px; color:var(--ink-faint); font-family:'IBM Plex Mono','Gowun Dodum',monospace; margin-top:8px; }
   .session-cta{ font-size:11.5px; font-weight:600; color:var(--accent); margin-top:10px; }
+  .perk-note{ font-size:13px; color:var(--ink,#3a2a22); background:#fbefe2; border:1px solid #f0d2b4; border-radius:12px; padding:12px 14px; margin-top:10px; text-align:center; line-height:1.5; }
   .empty-note{ font-size:13px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:16px; text-align:center; }
   .session-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .session-tag{ font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:3px 8px; }
@@ -306,6 +307,7 @@
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">파티 일정</span></div>
     <div class="panel-body">
       <div class="empty-note">🗓️ 참석자 나이 제한 · Party 07~92년생</div>
+      <div class="perk-note">🎁 다시 오시면 <b>10,000원 할인</b> · 친구와 함께 신청하면 두 분 각각 <b>5,000원 추가 할인</b></div>
       <p class="lede" id="sessionsLedeParty">가장 가까운 일정부터 순서대로 보여드려요. 지난 파티는 자동으로 목록에서 빠져요.</p>
 
       <div class="btn-stack" id="sessionListParty"></div>
@@ -709,6 +711,10 @@
         <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>서로 선택한 경우에 한해, 상대에게 제 이름과 연락처를 전달하는 데 동의합니다.</span></label>
         <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>취소·환불 규정을 확인했습니다. (3일 전 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음)</span></label>
       </div>
+      <label class="ap-agree" id="apRetWrap" hidden>
+        <input type="checkbox" id="apRet">
+        <span><b>(선택) 재참여예요</b> · Wine Stories 파티에 와 보신 적이 있다면 체크해 주세요. 입금 안내 때 10,000원 할인을 적용해 드려요.</span>
+      </label>
       <label class="ap-agree">
         <input type="checkbox" id="apAgree">
         <span>개인정보 수집·이용에 동의합니다. (항목: 성함, 연락처, 나이 · 목적: 참여 및 입금 확인 · 보유: 참여 후 7일 이내 삭제)</span>
@@ -796,6 +802,8 @@
       $('apJobWrap').hidden = !form.job;
       $('apMemoWrap').hidden = !form.memo;
       $('apSgAgrees').hidden = !form.sg;
+      $('apRetWrap').hidden = form !== FORMS.party;
+      $('apRet').checked = false;
       $('apFriendWrap').hidden = !(form.sg && count === '2명');
       var cb = $('apCount').querySelectorAll('button');
       cb[0].textContent = form.sg ? '혼자' : '1명';
@@ -876,9 +884,10 @@
 
       var person = [name, birth, gender].concat(f.job ? [job] : []).join(' / ');
       var mkt = $('apMkt').checked;
+      var ret = f === FORMS.party && $('apRet').checked;
       var body = new URLSearchParams();
       body.append(f.f.agree, '동의');
-      body.append(f.f.person, person + (mkt ? ' / 홍보수신동의' : ''));
+      body.append(f.f.person, person + (ret ? ' / 재참여' : '') + (mkt ? ' / 홍보수신동의' : ''));
       body.append(f.f.phone, phone);
       body.append(f.f.session, session);
       body.append(f.f.count, f.countMap ? f.countMap[count] : count);
@@ -890,7 +899,7 @@
         .then(function(){
           var formType = f === FORMS.party ? 'party' : (f === FORMS.sogaeting ? 'sogaeting' : 'tasting');
           var src = {}; try { src = JSON.parse(sessionStorage.getItem('ws_src') || '{}'); } catch (e) {}
-          try { if (window.gtag) gtag('event', 'signup_submit', { form_type: formType, marketing_opt_in: mkt ? 'yes' : 'no', session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
+          try { if (window.gtag) gtag('event', 'signup_submit', { form_type: formType, marketing_opt_in: mkt ? 'yes' : 'no', returning: ret ? 'yes' : 'no', session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
           try { if (window.fbq) fbq('track', 'Lead', { content_category: formType, content_name: session.slice(0,100) }); } catch (e) {}
           $('apSum').innerHTML = '<b>' + session.replace(/</g,'&lt;') + '</b><br>' + person.replace(/</g,'&lt;') + ' · ' + count;
           $('apFormView').hidden = true; $('apDoneView').hidden = false;
