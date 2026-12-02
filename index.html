@@ -178,6 +178,8 @@
   .empty-note{ font-size:13px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:16px; text-align:center; }
   .session-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .session-tag{ font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:3px 8px; }
+  .session-card.is-closed{ opacity:.5; cursor:default; }
+  .session-card.is-closed .session-dday, .session-card.is-closed .session-cta{ color:var(--ink-soft); }
   .session-card.feature-3040{ border:2px solid var(--accent); }
   .session-card.feature-sg{ border:2px solid var(--gold); }
   .feature-sg .session-title, .feature-sg .session-cta{ color:var(--gold); }
@@ -490,7 +492,7 @@
       { mo:10, day:27, h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                    desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=11%2F27%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       { mo:10, day:28, h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                    desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=11%2F28%28%ED%86%A0%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       // ---- 12월 파티 (매주 금·토 20:00, 12/5는 30·40 파티) ----
-      { mo:11, day:4 , h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                     desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F4%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
+      { mo:11, day:4 , h:20, m:0 , icon:'🍾', cat:'Wine Party', closed:true, title:'Wine Party',                     desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F4%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       { mo:11, day:5 , h:20, m:0 , icon:'🥂', cat:'Wine Party',          title:'30·40 Wine Party',               desc:'30·40대를 위한 편안한 와인 소셜 파티', tag:'만 34~45세',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F5%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       { mo:11, day:11, h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                     desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F11%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       { mo:11, day:12, h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                     desc:'편하게 어울리는 와인 소셜 파티',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F12%28%ED%86%A0%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
@@ -518,6 +520,14 @@
     function cardHtml(x, now){
       var e = x.e, dt = x.dt;
       var dateLabel = (e.mo+1)+'.'+e.day+' ('+DOW[dt.getDay()]+') '+pad(e.h)+':'+pad(e.m);
+      // closed:true = 신청 마감 (링크 없음, 신청서 선택지에서도 빠짐)
+      if(e.closed) return '<div class="session-card is-closed" aria-disabled="true">'+
+        '<div class="session-top"><span class="session-date">'+dateLabel+'</span><span class="session-dday">마감</span></div>'+
+        '<div class="session-title">'+e.title+'</div>'+
+        '<div class="session-desc">'+e.desc+'</div>'+
+        '<div class="session-meta">'+e.icon+' '+e.cat+' · '+e.price.toLocaleString('ko-KR')+'원</div>'+
+        '<div class="session-cta">신청 마감 · 다음 파티로 만나요</div>'+
+      '</div>';
       return '<a class="session-card" href="'+e.form+'" target="_blank" rel="noopener">'+
         '<div class="session-top"><span class="session-date">'+dateLabel+'</span><span class="session-dday">'+dDayLabel(dt, now)+'</span></div>'+
         '<div class="session-title">'+e.title+'</div>'+
@@ -556,7 +566,7 @@
         : '현재 신청 가능한 시음회가 없어요.';
 
       if(partyLede) partyLede.textContent = parties.length
-        ? '가장 가까운 일정부터 순서대로 보여드려요 · 앞으로 '+parties.length+'개 파티 남음'
+        ? '가장 가까운 일정부터 순서대로 보여드려요 · 앞으로 '+parties.filter(function(x){ return !x.e.closed; }).length+'개 파티 남음'
         : '현재 신청 가능한 파티가 없어요.';
     }
 
