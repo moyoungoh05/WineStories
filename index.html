@@ -174,7 +174,13 @@
   .session-desc{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
   .session-meta{ font-size:11px; color:var(--ink-faint); font-family:'IBM Plex Mono','Gowun Dodum',monospace; margin-top:8px; }
   .session-cta{ font-size:11.5px; font-weight:600; color:var(--accent); margin-top:10px; }
-  .perk-note{ font-size:13px; color:var(--ink,#3a2a22); background:#fbefe2; border:1px solid #f0d2b4; border-radius:12px; padding:12px 14px; margin-top:10px; text-align:center; line-height:1.5; }
+  .perk-note{ font-size:13px; color:var(--ink,#3a2a22); background:#fbefe2; border:1px solid #f0d2b4; border-radius:12px; padding:12px 14px; margin-top:10px; text-align:center; line-height:1.5; word-break:keep-all; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .perk-note{ background:var(--gold-soft); border-color:#5a4528; color:var(--ink); }
+    :root:not([data-theme="light"]) .perk-note b{ color:var(--gold); }
+  }
+  :root[data-theme="dark"] .perk-note{ background:var(--gold-soft); border-color:#5a4528; color:var(--ink); }
+  :root[data-theme="dark"] .perk-note b{ color:var(--gold); }
   .empty-note{ font-size:13px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:16px; text-align:center; }
   .session-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .session-tag{ font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:3px 8px; }
