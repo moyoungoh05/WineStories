@@ -301,6 +301,7 @@
       <p class="lede" id="sessionsLedeTasting">가장 가까운 일정부터 순서대로 보여드려요. 지난 세션은 자동으로 목록에서 빠져요.</p>
 
       <div class="btn-stack" id="sessionListTasting"></div>
+      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 지인 양도는 전날까지 가능</div>
 
       <div class="btn-stack">
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ/viewform" target="_blank" rel="noopener">신청 폼 바로가기</a>
@@ -319,6 +320,7 @@
       <p class="lede" id="sessionsLedeParty">가장 가까운 일정부터 순서대로 보여드려요. 지난 파티는 자동으로 목록에서 빠져요.</p>
 
       <div class="btn-stack" id="sessionListParty"></div>
+      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지 가능</div>
 
       <div class="btn-stack">
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg/viewform" target="_blank" rel="noopener">신청 폼 바로가기</a>
@@ -344,6 +346,7 @@
         </a>
       </div>
       <div class="perk-note" data-until="2026-12-05T20:00">🥂 친구와 함께 신청하면 두 분 각각 <b>5,000원 할인</b><br>최소 인원이 모이면 확정 문자를 드려요</div>
+      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지 가능</div>
       <a class="btn btn-ghost" data-until="2026-12-05T20:00" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 폼이 번거롭다면 인스타 DM으로 신청하기</a>
       <div class="empty-note program-past" hidden>이번 30·40 Wine Party는 마감됐어요. 다음 일정은 곧 알려드릴게요 🍷</div>
     </div>
@@ -653,6 +656,7 @@
   .ap-seg button{ flex:1; border:1px solid var(--line,#e6dcd0); background:#fff; border-radius:12px; padding:11px 0; font-size:15px; cursor:pointer; color:var(--ink,#2a1f1c); }
   .ap-seg button.on{ background:var(--accent,#7c2331); color:#fff; border-color:var(--accent,#7c2331); }
   .ap-agree{ display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:13px; color:var(--ink-soft,#6b5c54); line-height:1.5; }
+  .ap-agree[hidden]{ display:none; }
   .ap-agree input{ width:20px; height:20px; margin-top:1px; accent-color:var(--accent,#7c2331); flex:none; }
   .ap-note{ font-size:12.5px; color:var(--ink-soft,#6b5c54); background:var(--surface-2,#f4ede3); border-radius:12px; padding:10px 12px; margin-top:14px; line-height:1.55; }
   .ap-err{ color:#b3261e; font-size:13px; margin-top:10px; min-height:1em; }
@@ -729,6 +733,10 @@
         <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>서로 선택한 경우에 한해, 상대에게 제 이름과 연락처를 전달하는 데 동의합니다.</span></label>
         <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>취소·환불 규정을 확인했습니다. (3일 전 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음)</span></label>
       </div>
+      <label class="ap-agree" id="apRefundWrap" hidden>
+        <input type="checkbox" id="apRefund">
+        <span>취소·환불 규정을 확인했습니다. (3일 전 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음)</span>
+      </label>
       <label class="ap-agree" id="apRetWrap" hidden>
         <input type="checkbox" id="apRet">
         <span><b>(선택) 재참여예요</b> · Wine Stories 파티에 와 보신 적이 있다면 체크해 주세요. 입금 안내 때 10,000원 할인을 적용해 드려요.</span>
@@ -821,6 +829,7 @@
       $('apMemoWrap').hidden = !form.memo;
       $('apSgAgrees').hidden = !form.sg;
       $('apRetWrap').hidden = form !== FORMS.party;
+      $('apRefundWrap').hidden = !!form.sg; $('apRefund').checked = false;
       $('apRet').checked = false;
       $('apFriendWrap').hidden = !(form.sg && count === '2명');
       var cb = $('apCount').querySelectorAll('button');
@@ -897,6 +906,7 @@
         var sgOk = Array.prototype.every.call(document.querySelectorAll('.ap-sg-chk'), function(c){ return c.checked; });
         if (!sgOk) return err.textContent = '확인 사항 3가지에 모두 체크해 주세요.';
       }
+      if (!f.sg && !$('apRefund').checked) return err.textContent = '취소·환불 규정 확인에 체크해 주세요.';
       if (!$('apAgree').checked) return err.textContent = '개인정보 수집·이용에 동의해 주세요.';
       err.textContent = '';
 
