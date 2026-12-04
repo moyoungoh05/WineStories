@@ -61,6 +61,8 @@
       var c = r.c || [], k = c[iK] && (c[iK].f || c[iK].v);
       if (k) seatMap[String(k).trim()] = { m: num(c[iM]), f: num(c[iF]) };
     });
+    window.wsSeatMap = seatMap;
+    try { window.dispatchEvent(new Event('ws-seats')); } catch (e) {}
     apply();
   }).catch(function () {});
 })();

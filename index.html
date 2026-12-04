@@ -189,6 +189,9 @@
   .session-card.feature-3040{ border:2px solid var(--accent); }
   .session-card.feature-sg{ border:2px solid var(--gold); }
   .feature-sg .session-title, .feature-sg .session-cta{ color:var(--gold); }
+  .rule-fold{ font-size:13px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:11px 14px; margin-top:10px; }
+  .rule-fold summary{ cursor:pointer; font-weight:600; color:var(--ink); }
+  .rule-fold div{ margin-top:6px; line-height:1.65; }
   .program-rule{ font-size:12.5px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:12px 14px; line-height:1.7; }
 
   .blog-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:8px; }
@@ -235,7 +238,7 @@
       </a>
       <a class="tool-card" href="#sessions-tasting" style="--tool-color:var(--tool-sessions);--tool-bg:var(--tool-sessions-soft);">
         <span class="tool-icon">🍷</span>
-        <span class="tool-text"><span class="tool-title">시음회 일정</span><span class="tool-sub">Session · Pairing · Blind · Drawing</span></span>
+        <span class="tool-text"><span class="tool-title">시음회 일정</span><span class="tool-sub">품종 · 블라인드 · 페어링</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#sessions-party" style="--tool-color:var(--tool-party);--tool-bg:var(--tool-party-soft);">
@@ -245,12 +248,12 @@
       </a>
       <a class="tool-card" href="#program-3040" style="--tool-color:var(--accent);--tool-bg:var(--accent-soft);">
         <span class="tool-icon">🥂</span>
-        <span class="tool-text"><span class="tool-title">30·40 Wine Party</span><span class="tool-sub">12/5(토) 저녁 8시 · 만 34~45세</span></span>
+        <span class="tool-text"><span class="tool-title">30·40 Wine Party</span><span class="tool-sub">12/5(토) 저녁 8시</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#program-sogaeting" style="--tool-color:var(--gold);--tool-bg:#f6ecd9;">
         <span class="tool-icon">💌</span>
-        <span class="tool-text"><span class="tool-title">Wine 소개팅</span><span class="tool-sub">NEW · 주말 오후 2시 · 90~00년생</span></span>
+        <span class="tool-text"><span class="tool-title">Wine 소개팅</span><span class="tool-sub">NEW · 12/13(일) 오후 2시</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#blog" style="--tool-color:var(--tool-blog);--tool-bg:var(--tool-blog-soft);">
@@ -297,11 +300,11 @@
   <section class="panel" id="panel-sessions-tasting" data-title="시음회 일정">
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">시음회 일정</span></div>
     <div class="panel-body">
-      <div class="empty-note">🗓️ 참석자 나이 제한 · Session·시음회 07~87년생</div>
-      <p class="lede" id="sessionsLedeTasting">가장 가까운 일정부터 순서대로 보여드려요. 지난 세션은 자동으로 목록에서 빠져요.</p>
+      <div class="empty-note">🗓️ 참여 가능 07~87년생</div>
+      <p class="lede" id="sessionsLedeTasting">가까운 순서로 보여드려요.</p>
 
       <div class="btn-stack" id="sessionListTasting"></div>
-      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 지인 양도는 전날까지 가능</div>
+      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 지인 양도는 전날까지</div></details>
 
       <div class="btn-stack">
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ/viewform" target="_blank" rel="noopener">신청 폼 바로가기</a>
@@ -315,12 +318,12 @@
   <section class="panel" id="panel-sessions-party" data-title="파티 일정">
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">파티 일정</span></div>
     <div class="panel-body">
-      <div class="empty-note">🗓️ 참석자 나이 제한 · Party 07~92년생</div>
-      <div class="perk-note">🎁 다시 오시면 <b>10,000원 할인</b> · 친구와 함께 신청하면 두 분 각각 <b>5,000원 추가 할인</b></div>
-      <p class="lede" id="sessionsLedeParty">가장 가까운 일정부터 순서대로 보여드려요. 지난 파티는 자동으로 목록에서 빠져요.</p>
+      <div class="empty-note">🗓️ 참여 가능 07~92년생</div>
+      <div class="perk-note">🎁 재참여 <b>10,000원</b> · 친구 동반 시 각 <b>5,000원</b> 할인</div>
+      <p class="lede" id="sessionsLedeParty">가까운 순서로 보여드려요.</p>
 
       <div class="btn-stack" id="sessionListParty"></div>
-      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지 가능</div>
+      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지</div></details>
 
       <div class="btn-stack">
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg/viewform" target="_blank" rel="noopener">신청 폼 바로가기</a>
@@ -345,8 +348,8 @@
           <div class="session-cta">신청하기 →</div>
         </a>
       </div>
-      <div class="perk-note" data-until="2026-12-05T20:00">🥂 친구와 함께 신청하면 두 분 각각 <b>5,000원 할인</b><br>최소 인원이 모이면 확정 문자를 드려요</div>
-      <div class="program-rule">· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지 가능</div>
+      <div class="perk-note" data-until="2026-12-05T20:00">🥂 친구 동반 시 각 <b>5,000원</b> 할인</div>
+      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지</div></details>
       <a class="btn btn-ghost" data-until="2026-12-05T20:00" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 폼이 번거롭다면 인스타 DM으로 신청하기</a>
       <div class="empty-note program-past" hidden>이번 30·40 Wine Party는 마감됐어요. 다음 일정은 곧 알려드릴게요 🍷</div>
     </div>
@@ -368,7 +371,8 @@
         </a>
       </div>
       <div class="empty-note program-past" hidden>다음 Wine 소개팅 일정은 곧 알려드릴게요 🍷</div>
-      <div class="program-rule">· 참가 대상: 1990~2000년생 (27~37세)<br>· 친구와 둘이, 혼자서도 신청할 수 있어요. 혼자 오시면 현장에서 같은 성별끼리 짝을 지어드려요.<br>· 마지막에 대화를 더 나누고 싶은 분을 카드에 적어요(최대 3명). 서로 고른 경우에만 당일 21시까지 개별 문자로 연락처를 전해드려요.<br>· 진행 중 연락처 교환은 하지 않아요.<br>· 취소·환불: 3일 전까지 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지 가능</div>
+      <div class="program-rule">· 1990~2000년생 · 혼자 또는 같은 성별 친구와 2명<br>· 진행 중 연락처 교환 없음 · 서로 고른 분만 당일 21시 문자</div>
+      <details class="rule-fold"><summary>진행 방식 · 취소·환불 규정</summary><div>혼자 오시면 현장에서 같은 성별끼리 짝을 지어드려요.<br>마지막에 대화를 더 나누고 싶은 분을 카드에 적어요(최대 3명).<br>취소·환불: 3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지</div></details>
     </div>
   </section>
 
@@ -573,11 +577,11 @@
         : '<div class="empty-note">예정된 파티가 없어요. 다음 일정은 곧 업데이트할게요 🎉</div>';
 
       if(tastingLede) tastingLede.textContent = tastings.length
-        ? '가장 가까운 일정부터 순서대로 보여드려요 · 앞으로 '+tastings.length+'개 시음회 남음'
+        ? '가까운 순서 · 앞으로 '+tastings.length+'개 시음회'
         : '현재 신청 가능한 시음회가 없어요.';
 
       if(partyLede) partyLede.textContent = parties.length
-        ? '가장 가까운 일정부터 순서대로 보여드려요 · 앞으로 '+parties.filter(function(x){ return !x.e.closed; }).length+'개 파티 남음'
+        ? '가까운 순서 · 앞으로 '+parties.filter(function(x){ return !x.e.closed; }).length+'개 파티'
         : '현재 신청 가능한 파티가 없어요.';
     }
 
@@ -648,12 +652,12 @@
   .ap-field{ margin-top:14px; }
   .ap-label{ display:block; font-size:13.5px; font-weight:600; color:var(--ink,#2a1f1c); margin-bottom:6px; }
   .ap-label small{ font-weight:400; color:var(--ink-faint,#9a8c81); }
-  .ap-input, .ap-select, .ap-text{ width:100%; box-sizing:border-box; border:1px solid var(--line,#e6dcd0); background:#fff; border-radius:12px; padding:12px 13px; font-size:16px; color:var(--ink,#2a1f1c); font-family:inherit; }
+  .ap-input, .ap-select, .ap-text{ width:100%; box-sizing:border-box; border:1px solid var(--line,#e6dcd0); background:var(--surface,#fff); border-radius:12px; padding:12px 13px; font-size:16px; color:var(--ink,#2a1f1c); font-family:inherit; }
   .ap-input:focus, .ap-select:focus, .ap-text:focus{ outline:2px solid var(--accent,#7c2331); outline-offset:0; border-color:transparent; }
   .ap-row{ display:flex; gap:10px; }
   .ap-row > *{ flex:1; }
   .ap-seg{ display:flex; gap:8px; }
-  .ap-seg button{ flex:1; border:1px solid var(--line,#e6dcd0); background:#fff; border-radius:12px; padding:11px 0; font-size:15px; cursor:pointer; color:var(--ink,#2a1f1c); }
+  .ap-seg button{ flex:1; border:1px solid var(--line,#e6dcd0); background:var(--surface,#fff); border-radius:12px; padding:11px 0; font-size:15px; cursor:pointer; color:var(--ink,#2a1f1c); }
   .ap-seg button.on{ background:var(--accent,#7c2331); color:#fff; border-color:var(--accent,#7c2331); }
   .ap-agree{ display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:13px; color:var(--ink-soft,#6b5c54); line-height:1.5; }
   .ap-agree[hidden]{ display:none; }
@@ -663,53 +667,95 @@
   .ap-submit{ width:100%; margin-top:16px; border:0; border-radius:14px; padding:15px; font-size:16px; font-weight:600; background:var(--accent,#7c2331); color:#fff; cursor:pointer; }
   .ap-submit:disabled{ opacity:.6; cursor:default; }
   .ap-alt{ display:block; text-align:center; margin-top:12px; font-size:12.5px; color:var(--ink-faint,#9a8c81); }
+  .ap-steps{ display:flex; gap:6px; margin:0 0 16px; }
+  .ap-steps i{ flex:1; height:4px; border-radius:2px; background:var(--line,#e6dcd0); }
+  .ap-steps i.on{ background:var(--accent,#7c2331); }
+  .ap-gpick{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ap-gpick button{ border:1.5px solid var(--line,#e6dcd0); background:var(--surface,#fff); border-radius:16px; padding:16px 8px; cursor:pointer; color:var(--ink,#2a1f1c); font:inherit; }
+  .ap-gpick button b{ display:block; font-size:19px; }
+  .ap-gpick button span{ display:block; font-size:12.5px; color:var(--ink-soft,#6b5c54); min-height:1.2em; margin-top:2px; }
+  .ap-gpick button.full span{ color:var(--accent,#7c2331); font-weight:600; }
+  .ap-gpick button:hover, .ap-gpick button:focus-visible{ border-color:var(--accent,#7c2331); outline:none; }
+  .ap-back{ border:0; background:none; color:var(--ink-soft,#6b5c54); font:inherit; font-size:13.5px; cursor:pointer; padding:0; margin-bottom:10px; }
+  .ap-sub{ font-size:13.5px; color:var(--ink-soft,#6b5c54); margin:6px 0 0; line-height:1.6; }
+  .ap-box{ background:var(--surface,#fff); border:1px solid var(--line,#e6dcd0); border-radius:14px; padding:12px 14px; margin-top:12px; color:var(--ink,#2a1f1c); }
+  .ap-price{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px; }
+  .ap-price b{ font-size:21px; white-space:nowrap; }
+  .ap-h{ font-size:14px; }
+  .ap-rule{ margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-soft,#6b5c54); line-height:1.65; }
+  .ap-key{ background:var(--accent-soft,#f3dee1); color:var(--ink,#2a1f1c); border-radius:12px; padding:11px 13px; margin-top:12px; font-size:13.5px; line-height:1.6; }
+  .ap-key b{ color:var(--accent,#7c2331); }
+  .ap-acct{ display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--gold-soft,#f1e6d2); border-radius:12px; padding:11px 13px; margin-top:10px; color:var(--ink,#2a1f1c); text-align:left; }
+  .ap-acct strong{ display:block; font-size:16px; white-space:nowrap; }
+  .ap-acct span{ display:block; font-size:12px; color:var(--ink-soft,#6b5c54); }
+  .ap-copy{ border:1px solid var(--gold,#a9782f); background:transparent; color:var(--gold,#a9782f); border-radius:10px; padding:8px 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; flex:none; }
+  .ap-one{ display:block; font-size:12px; letter-spacing:-.03em; color:var(--ink-faint,#9a8c81); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+  .ap-tag{ display:inline-block; background:var(--surface-2,#f4ede3); border-radius:20px; padding:4px 11px; font-size:13px; color:var(--ink-soft,#6b5c54); }
+  .ap-more{ border:0; background:none; color:var(--accent,#7c2331); font:inherit; font-size:12.5px; text-decoration:underline; cursor:pointer; padding:0 0 0 4px; }
+  .ap-moretxt{ font-size:12.5px; color:var(--ink-soft,#6b5c54); background:var(--surface-2,#f4ede3); border-radius:10px; padding:9px 12px; margin:6px 0 0 30px; line-height:1.6; }
+  .ap-agree span{ min-width:0; }
   .ap-done{ text-align:center; padding:18px 4px 6px; }
   .ap-done .big{ font-size:44px; }
   .ap-done h3{ font-family:'Fraunces','Gowun Batang',serif; font-size:22px; margin:8px 0 6px; color:var(--ink,#2a1f1c); }
   .ap-done p{ font-size:14px; color:var(--ink-soft,#6b5c54); line-height:1.6; margin:0; }
-  .ap-sum{ margin:14px auto 0; background:#fff; border:1px solid var(--line,#e6dcd0); border-radius:12px; padding:10px 12px; font-size:13.5px; text-align:left; color:var(--ink,#2a1f1c); }
+  .ap-sum{ margin:14px auto 0; background:var(--surface,#fff); border:1px solid var(--line,#e6dcd0); border-radius:12px; padding:10px 12px; font-size:13.5px; text-align:left; color:var(--ink,#2a1f1c); }
 </style>
 
 <div class="ap-backdrop" id="apBackdrop" aria-hidden="true">
   <div class="ap-sheet" role="dialog" aria-modal="true" aria-labelledby="apTitle">
-    <div id="apFormView">
-      <div class="ap-head">
-        <div>
-          <div class="ap-kicker" id="apKicker">Wine Party</div>
-          <div class="ap-title" id="apTitle">신청하기</div>
-        </div>
-        <button type="button" class="ap-close" id="apClose" aria-label="닫기">✕</button>
+    <div class="ap-head">
+      <div>
+        <div class="ap-kicker" id="apKicker">Wine Party</div>
+        <div class="ap-title" id="apTitle">신청하기</div>
       </div>
+      <button type="button" class="ap-close" id="apClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="ap-steps" id="apSteps"><i></i><i></i><i></i></div>
 
-      <div class="ap-field">
+    <!-- 1단계: 일정 + 성별 -->
+    <div id="apStepPick" data-step>
+      <div class="ap-field" style="margin-top:0">
         <label class="ap-label" for="apSession">참여 일정</label>
         <select class="ap-select" id="apSession"></select>
       </div>
       <div class="ap-field">
-        <label class="ap-label" for="apName">성함</label>
-        <input class="ap-input" id="apName" autocomplete="name" placeholder="홍길동">
-      </div>
-      <div class="ap-field ap-row">
-        <div>
-          <label class="ap-label" for="apYear">출생년도</label>
-          <input class="ap-input" id="apYear" inputmode="numeric" maxlength="4" placeholder="예: 1995">
-        </div>
-        <div>
-          <span class="ap-label">성별</span>
-          <div class="ap-seg" id="apGender">
-            <button type="button" data-v="남">남</button>
-            <button type="button" data-v="여">여</button>
-          </div>
+        <span class="ap-label">성별을 먼저 선택해 주세요</span>
+        <div class="ap-gpick" id="apGender">
+          <button type="button" data-v="남"><b>남성</b><span></span></button>
+          <button type="button" data-v="여"><b>여성</b><span></span></button>
         </div>
       </div>
-      <div class="ap-field" id="apJobWrap">
-        <label class="ap-label" for="apJob">직업 <small>(간단히)</small></label>
-        <input class="ap-input" id="apJob" placeholder="예: 회사원, 디자이너">
-      </div>
-      <div class="ap-field">
-        <label class="ap-label" for="apPhone">연락처</label>
-        <input class="ap-input" id="apPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
-      </div>
+      <div class="ap-err" id="apErrPick"></div>
+    </div>
+
+    <!-- 2단계 A: 마감된 성별 → 대기 신청 -->
+    <div id="apStepWait" data-step hidden>
+      <button type="button" class="ap-back" data-to="Pick">← 성별 다시 선택</button>
+      <div class="ap-title" style="font-size:19px" id="apWaitTitle">자리는 마감됐어요</div>
+      <p class="ap-sub">대기 신청을 남겨 주시면 취소 자리가 생길 때 신청 순서대로 문자로 연락드려요. 대기 신청은 입금하지 않아요.</p>
+      <div data-person="w"></div>
+      <div data-consent="w"></div>
+      <div class="ap-err" id="apErrW"></div>
+      <button type="button" class="ap-submit" data-submit="w">대기 신청하기</button>
+    </div>
+
+    <!-- 2단계 B: 입금·환불 안내 -->
+    <div id="apStepGuide" data-step hidden>
+      <button type="button" class="ap-back" data-to="Pick">← 성별 다시 선택</button>
+      <div class="ap-box"><div class="ap-price"><span>참가비 (1인)</span><b id="apPrice"></b></div><div class="ap-one" id="apPerk"></div></div>
+      <div class="ap-key">신청 후 <b>24시간 안에 입금</b>하시면 예약이 확정돼요.<br>입금 순서대로 확정되고, 기한이 지나면 대기자에게 넘어가요.</div>
+      <div class="ap-acct"><div><strong>카카오뱅크 3333046199952</strong><span>예금주 모영오 · 입금 계좌는 이것 하나뿐</span></div><button type="button" class="ap-copy">계좌 복사</button></div>
+      <div class="ap-box"><b class="ap-h">취소·환불 규정</b><ul class="ap-rule"><li>3일 전까지 전액 환불</li><li>2일 전~전날 50% 환불</li><li>당일·노쇼 환불 없음</li><li id="apRuleT">같은 성별 지인 양도는 전날까지 가능</li></ul></div>
+      <label class="ap-agree"><input type="checkbox" id="apGuideOk"><span>입금 안내와 취소·환불 규정을 확인했어요.</span></label>
+      <button type="button" class="ap-submit" id="apGuideGo" data-to="Form" disabled>신청서 작성하기</button>
+    </div>
+
+    <!-- 3단계: 신청서 -->
+    <div id="apStepForm" data-step hidden>
+      <button type="button" class="ap-back" data-to="Guide">← 안내 다시 보기</button>
+      <div class="ap-tag" id="apFormTag"></div>
+      <div class="ap-one" id="apSgNote" hidden>1990~2000년생 대상 · 함께 오는 친구도 같은 나이대</div>
+      <div data-person="f"></div>
       <div class="ap-field">
         <span class="ap-label">참가 인원</span>
         <div class="ap-seg" id="apCount">
@@ -725,40 +771,29 @@
         <label class="ap-label" for="apMemo">문의사항 <small>(선택)</small></label>
         <textarea class="ap-text" id="apMemo" rows="2"></textarea>
       </div>
-
-      <div class="ap-note" id="apNote">제출만으로 결제되지 않아요. 확인 후 참석자 단톡방에서 참가비 입금 안내를 드려요.</div>
-
       <div id="apSgAgrees" hidden>
-        <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>현재 미혼이며, 상대에게 실례가 되지 않도록 진행 규칙을 지키겠습니다.</span></label>
-        <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>서로 선택한 경우에 한해, 상대에게 제 이름과 연락처를 전달하는 데 동의합니다.</span></label>
-        <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>취소·환불 규정을 확인했습니다. (3일 전 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음)</span></label>
+        <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>(필수) 미혼이며 진행 규칙을 지키겠습니다.</span></label>
+        <label class="ap-agree"><input type="checkbox" class="ap-sg-chk"><span>(필수) 서로 선택 시 연락처 전달에 동의합니다.</span></label>
       </div>
-      <label class="ap-agree" id="apRefundWrap" hidden>
-        <input type="checkbox" id="apRefund">
-        <span>취소·환불 규정을 확인했습니다. (3일 전 전액 · 2일 전~전날 50% · 당일·노쇼 환불 없음)</span>
-      </label>
-      <label class="ap-agree" id="apRetWrap" hidden>
-        <input type="checkbox" id="apRet">
-        <span><b>(선택) 재참여예요</b> · Wine Stories 파티에 와 보신 적이 있다면 체크해 주세요. 입금 안내 때 10,000원 할인을 적용해 드려요.</span>
-      </label>
-      <label class="ap-agree">
-        <input type="checkbox" id="apAgree">
-        <span>개인정보 수집·이용에 동의합니다. (항목: 성함, 연락처, 나이 · 목적: 참여 및 입금 확인 · 보유: 참여 후 7일 이내 삭제)</span>
-      </label>
-      <label class="ap-agree">
-        <input type="checkbox" id="apMkt">
-        <span><b>(선택) 소식 받기</b> · 다음 파티·시음회 소식과 재참여·친구 동반 할인 혜택을 문자·카카오톡으로 받겠습니다. (항목: 성함, 연락처 · 목적: 행사 안내 및 혜택 홍보 · 보유: 동의 철회 시 또는 마지막 참여 후 2년까지 · 동의하지 않아도 신청할 수 있고, 언제든 수신 거부할 수 있어요)</span>
-      </label>
-
-      <div class="ap-err" id="apErr"></div>
-      <button type="button" class="ap-submit" id="apSubmit">신청 완료하기</button>
+      <label class="ap-agree" id="apRetWrap" hidden><input type="checkbox" id="apRet"><span><b>(선택) 재참여예요</b><small class="ap-one">파티 기록 확인 후 입금 금액을 문자로 안내</small></span></label>
+      <div class="ap-field" id="apRetNoteWrap" hidden>
+        <label class="ap-label" for="apRetNote">비고</label>
+        <textarea class="ap-text" id="apRetNote" rows="2" placeholder="이전 참여 일정 기재 (예: 11/28 Wine Party)"></textarea>
+      </div>
+      <div data-consent="f"></div>
+      <div class="ap-err" id="apErrF"></div>
+      <button type="button" class="ap-submit" data-submit="f">신청 완료하기</button>
       <a class="ap-alt" id="apAlt" href="#" target="_blank" rel="noopener">입력이 안 되나요? 구글폼으로 신청하기</a>
     </div>
 
-    <div id="apDoneView" class="ap-done" hidden>
-      <div class="big">🥂</div>
-      <h3>신청이 접수됐어요</h3>
-      <p>남겨주신 연락처로 단톡방 안내를 드릴게요.<br>참가비 입금 안내도 단톡방에서 드립니다.</p>
+    <!-- 완료 -->
+    <div id="apStepDone" data-step hidden>
+      <div class="ap-done">
+        <div class="big" id="apDoneIcon">🥂</div>
+        <h3 id="apDoneTitle">신청이 접수됐어요</h3>
+        <p id="apDoneMsg"></p>
+      </div>
+      <div id="apDonePay"></div>
       <div class="ap-sum" id="apSum"></div>
       <button type="button" class="ap-submit" id="apDoneClose">확인</button>
     </div>
@@ -770,33 +805,56 @@
     // 실제 응답이 들어가는 구글폼 (응답 시트는 기존 그대로)
     var FORMS = {
       party: {
-        id: '1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg',
-        kicker: 'Wine Party',
+        id: '1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg', kicker: 'Wine Party', type: 'party',
         f: { agree:'entry.1565692020', person:'entry.305142572', phone:'entry.915079776', session:'entry.351594491', count:'entry.423573061' },
-        job: true, memo: false
+        job: true, memo: false, seats: true
       },
       tasting: {
-        id: '1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ',
-        kicker: 'Wine Class',
+        id: '1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ', kicker: 'Wine Class', type: 'tasting',
         f: { agree:'entry.942030302', person:'entry.1335235989', phone:'entry.763790864', session:'entry.338746340', count:'entry.616083832', memo:'entry.1168865769' },
-        job: false, memo: true
+        job: false, memo: true, seats: false
+      },
+      sogaeting: {
+        id: '1FAIpQLSeAxe_-u_7fCWuNCeXdQf5rbnRm4f_Epra0AhDmvjMXVfL08A', kicker: 'Wine 소개팅', type: 'sogaeting',
+        f: { agree:'entry.1565692020', person:'entry.305142572', phone:'entry.915079776', session:'entry.351594491', count:'entry.423573061', confirm:'entry.1712743738', friend:'entry.2118961938' },
+        job: true, memo: false, seats: true, sg: true,
+        countMap: { '1명':'혼자 (1명)', '2명':'같은 성별 친구와 2명' },
+        confirmText: '미혼이며 진행 규칙을 지키겠습니다 · 서로 선택 시 연락처 전달에 동의합니다 · 취소·환불 규정을 확인했습니다',
+        years: [1990, 2000]
       }
     };
-    FORMS.sogaeting = {
-      id: '1FAIpQLSeAxe_-u_7fCWuNCeXdQf5rbnRm4f_Epra0AhDmvjMXVfL08A',
-      kicker: 'Wine 소개팅',
-      f: { agree:'entry.1565692020', person:'entry.305142572', phone:'entry.915079776', session:'entry.351594491', count:'entry.423573061', confirm:'entry.1712743738', friend:'entry.2118961938' },
-      job: true, memo: false, sg: true,
-      countMap: { '1명':'혼자 (1명)', '2명':'같은 성별 친구와 2명' },
-      confirmText: '미혼이며 진행 규칙을 지키겠습니다 · 서로 선택 시 연락처 전달에 동의합니다 · 취소·환불 규정을 확인했습니다',
-      years: [1990, 2000]
-    };
     var FORM_LIST = [FORMS.party, FORMS.tasting, FORMS.sogaeting];
-    var ageWarned = false;
-
+    var ACCOUNT = '3333046199952';
     var $ = function(id){ return document.getElementById(id); };
-    var bd = $('apBackdrop'), cur = null, gender = '', count = '1명';
+    var sheet = document.querySelector('.ap-sheet');
+    var bd = $('apBackdrop'), cur = null, gender = '', count = '1명', ageWarned = false, sending = false;
 
+    // 성함·출생년도·직업·연락처, 동의 칸: 신청서와 대기 신청서에서 함께 씀
+    function personHTML(p){
+      return '<div class="ap-field"><label class="ap-label" for="'+p+'Name">성함</label><input class="ap-input" id="'+p+'Name" autocomplete="name" placeholder="홍길동"></div>' +
+        '<div class="ap-field ap-row"><div><label class="ap-label" for="'+p+'Year">출생년도</label><input class="ap-input" id="'+p+'Year" inputmode="numeric" maxlength="4" placeholder="예: 1990"></div>' +
+        '<div class="'+p+'JobWrap"><label class="ap-label" for="'+p+'Job">직업</label><input class="ap-input" id="'+p+'Job" placeholder="예: 회사원"></div></div>' +
+        '<div class="ap-field"><label class="ap-label" for="'+p+'Phone">연락처</label><input class="ap-input" id="'+p+'Phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>';
+    }
+    function moreHTML(id, label, body){
+      return '<label class="ap-agree"><input type="checkbox" id="'+id+'"><span><b>'+label+'</b> <button type="button" class="ap-more" aria-expanded="false" aria-controls="'+id+'Txt">내용보기</button></span></label>' +
+        '<div class="ap-moretxt" id="'+id+'Txt" hidden>'+body+'</div>';
+    }
+    function consentHTML(p){
+      return moreHTML(p+'Agree', '(필수) 개인정보 수집·이용 동의', '· 항목: 성함, 출생년도, 성별, 직업, 연락처<br>· 목적: '+(p==='w'?'대기 순서 연락':'참여 및 입금 확인')+'<br>· 보유: 참여 후 7일 이내 삭제') +
+        moreHTML(p+'Mkt', '(선택) 소식 받기', '다음 파티·시음회 소식과 재참여·친구 동반 할인 혜택을 문자·카카오톡으로 받겠습니다.<br>· 항목: 성함, 연락처<br>· 목적: 행사 안내 및 혜택 홍보<br>· 보유: 동의 철회 시 또는 마지막 참여 후 2년까지<br>동의하지 않아도 신청할 수 있고, 언제든 수신 거부할 수 있어요.');
+    }
+    ['w','f'].forEach(function(p){
+      sheet.querySelector('[data-person="'+p+'"]').innerHTML = personHTML(p);
+      sheet.querySelector('[data-consent="'+p+'"]').innerHTML = consentHTML(p);
+    });
+
+    function show(step){
+      sheet.querySelectorAll('[data-step]').forEach(function(el){ el.hidden = el.id !== 'apStep'+step; });
+      var n = { Pick:1, Wait:2, Guide:2, Form:3, Done:3 }[step];
+      $('apSteps').querySelectorAll('i').forEach(function(i, k){ i.classList.toggle('on', k < n); });
+      sheet.scrollTop = 0;
+    }
     function formOf(href){
       for (var i = 0; i < FORM_LIST.length; i++) if (href.indexOf(FORM_LIST[i].id) > -1) return FORM_LIST[i];
       return null;
@@ -814,40 +872,52 @@
       });
       return out;
     }
-
-    function setSeg(host, v){
-      host.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); });
+    // 남은 자리 (seats.js가 시트에서 읽은 숫자). 모르면 null → 신청 가능으로 처리
+    function seatsLeft(g){
+      if (!cur || !cur.seats || !window.wsSeatMap) return null;
+      var m = String($('apSession').value).match(/^(\d{1,2}\/\d{1,2})\(/), x = m && window.wsSeatMap[m[1]];
+      if (!x) return null;
+      var v = g === '남' ? x.m : x.f;
+      return typeof v === 'number' ? v : null;
     }
-    $('apGender').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; gender = b.getAttribute('data-v'); setSeg(this, gender); });
-    $('apCount').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; count = b.getAttribute('data-v'); setSeg(this, count); $('apFriendWrap').hidden = !(cur && cur.sg && count === '2명'); });
+    function priceOf(session){
+      var m = String(session).match(/([\d,]+)원/);
+      return m ? m[1] + '원' : '';
+    }
+    function paintPick(){
+      $('apGender').querySelectorAll('button').forEach(function(b){
+        var n = seatsLeft(b.getAttribute('data-v'));
+        b.classList.toggle('full', n === 0);
+        b.querySelector('span').textContent = n === null ? '' : (n === 0 ? '마감 · 대기 신청' : n + '자리 남음');
+      });
+    }
 
     function open(form, href, preset){
-      cur = form;
+      cur = form; gender = ''; count = '1명'; ageWarned = false;
       $('apKicker').textContent = form.kicker;
-      $('apTitle').textContent = '신청하기';
-      $('apJobWrap').hidden = !form.job;
+      sheet.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+      sheet.querySelectorAll('.ap-moretxt').forEach(function(t){ t.hidden = true; });
+      sheet.querySelectorAll('.ap-more').forEach(function(b){ b.textContent = '내용보기'; b.setAttribute('aria-expanded','false'); });
+      sheet.querySelectorAll('.wJobWrap,.fJobWrap').forEach(function(w){ w.hidden = !form.job; });
       $('apMemoWrap').hidden = !form.memo;
-      $('apSgAgrees').hidden = !form.sg;
-      $('apRetWrap').hidden = form !== FORMS.party;
-      $('apRefundWrap').hidden = !!form.sg; $('apRefund').checked = false;
-      $('apRet').checked = false;
-      $('apFriendWrap').hidden = !(form.sg && count === '2명');
+      $('apSgAgrees').hidden = !form.sg; $('apSgNote').hidden = !form.sg;
+      $('apRetWrap').hidden = form !== FORMS.party; $('apRetNoteWrap').hidden = true;
+      $('apFriendWrap').hidden = true;
+      $('apGuideGo').disabled = true;
+      $('apRuleT').textContent = form.type === 'tasting' ? '지인 양도는 전날까지 가능' : '같은 성별 지인 양도는 전날까지 가능';
+      $('apPerk').textContent = form === FORMS.party ? '재참여 10,000원 · 친구 동반 시 각 5,000원 할인' : '';
       var cb = $('apCount').querySelectorAll('button');
       cb[0].textContent = form.sg ? '혼자' : '1명';
       cb[1].textContent = form.sg ? '같은 성별 친구와 2명' : '2명';
-      $('apNote').innerHTML = form.sg
-        ? '이 프로그램은 <b>1990~2000년생</b>(27~37세) 대상이에요. 함께 오는 친구도 같은 나이대여야 해요. 성비를 맞추기 위해 성별마다 8자리를 입금 순서로 확정하고, 이후는 대기로 안내드려요.'
-        : '제출만으로 결제되지 않아요. 확인 후 참석자 단톡방에서 참가비 입금 안내를 드려요.';
-      ageWarned = false;
+      cb.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === '1명'); });
       var sel = $('apSession'), opts = upcomingOptions(form);
       if (preset && opts.indexOf(preset) < 0) opts.unshift(preset);
       sel.innerHTML = (preset ? '' : '<option value="">일정을 선택해 주세요</option>') +
-        opts.map(function(o){ return '<option>' + o.replace(/</g,'&lt;') + '</option>'; }).join('');
+        opts.map(function(o){ return '<option>' + o.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</option>'; }).join('');
       if (preset) sel.value = preset;
       $('apAlt').href = href;
-      $('apErr').textContent = '';
-      $('apSubmit').disabled = false;
-      $('apFormView').hidden = false; $('apDoneView').hidden = true;
+      ['apErrPick','apErrW','apErrF'].forEach(function(id){ $(id).textContent = ''; });
+      paintPick(); show('Pick');
       bd.classList.add('open'); bd.setAttribute('aria-hidden','false');
       document.body.style.overflow = 'hidden';
     }
@@ -859,6 +929,8 @@
     $('apDoneClose').addEventListener('click', close);
     bd.addEventListener('click', function(e){ if (e.target === bd) close(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bd.classList.contains('open')) close(); });
+    $('apSession').addEventListener('change', paintPick);
+    window.addEventListener('ws-seats', paintPick);
 
     // '신청하기' 카드와 '신청 폼 바로가기' 버튼을 누르면 구글폼 대신 이 신청서를 엽니다.
     // (기존 클릭 기록 스크립트가 먼저 'signup_click'을 남긴 뒤 실행됩니다)
@@ -872,6 +944,44 @@
       open(form, a.href, optionFrom(a.href, form));
     });
 
+    // 시트 안의 버튼은 여기 한 곳에서 처리
+    sheet.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('ap-more')) {
+        e.preventDefault();
+        var t = $(b.getAttribute('aria-controls')); t.hidden = !t.hidden;
+        b.setAttribute('aria-expanded', String(!t.hidden)); b.textContent = t.hidden ? '내용보기' : '접기';
+        return;
+      }
+      if (b.classList.contains('ap-copy')) {
+        var ok = function(){ b.textContent = '복사됨'; }, no = function(){ b.textContent = '길게 눌러 복사'; };
+        try { navigator.clipboard ? navigator.clipboard.writeText(ACCOUNT).then(ok, no) : no(); } catch (x) { no(); }
+        return;
+      }
+      if (b.closest('#apGender')) {
+        if (!$('apSession').value) { $('apErrPick').textContent = '참여 일정을 먼저 선택해 주세요.'; return; }
+        gender = b.getAttribute('data-v'); $('apErrPick').textContent = '';
+        if (seatsLeft(gender) === 0) { $('apWaitTitle').textContent = (gender === '남' ? '남성' : '여성') + ' 자리는 마감됐어요'; show('Wait'); }
+        else { $('apPrice').textContent = priceOf($('apSession').value); show('Guide'); }
+        return;
+      }
+      if (b.closest('#apCount')) {
+        count = b.getAttribute('data-v');
+        $('apCount').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        $('apFriendWrap').hidden = !(cur.sg && count === '2명');
+        return;
+      }
+      if (b.dataset.to) {
+        if (b.dataset.to === 'Form') $('apFormTag').textContent = (gender === '남' ? '남성' : '여성') + ' · ' + $('apSession').value.replace(/\s*\([\d,]+원\)\s*$/, '');
+        show(b.dataset.to); return;
+      }
+      if (b.dataset.submit) submit(b.dataset.submit, b);
+    });
+    sheet.addEventListener('change', function(e){
+      if (e.target.id === 'apGuideOk') $('apGuideGo').disabled = !e.target.checked;
+      if (e.target.id === 'apRet') { $('apRetNoteWrap').hidden = !e.target.checked; if (e.target.checked) $('apRetNote').focus(); }
+    });
+
     function birthLabel(y){
       y = String(y).replace(/\D/g,'');
       if (y.length === 4) return y.slice(2) + '년생';
@@ -882,65 +992,78 @@
       p = p.replace(/\D/g,'');
       return p.length === 11 ? p.slice(0,3)+'-'+p.slice(3,7)+'-'+p.slice(7) : p;
     }
-
-    $('apSubmit').addEventListener('click', function(){
-      var err = $('apErr'), f = cur;
-      var session = $('apSession').value;
-      var name = $('apName').value.trim();
-      var birth = birthLabel($('apYear').value);
-      var job = $('apJob').value.trim();
-      var phone = fmtPhone($('apPhone').value);
-      var memo = $('apMemo').value.trim();
-      if (!session) return err.textContent = '참여 일정을 선택해 주세요.';
-      if (!name) return err.textContent = '성함을 입력해 주세요.';
-      if (!birth) return err.textContent = '출생년도를 4자리로 입력해 주세요. (예: 1995)';
-      if (!gender) return err.textContent = '성별을 선택해 주세요.';
-      if (f.job && !job) return err.textContent = '직업을 간단히 입력해 주세요.';
-      if (phone.replace(/\D/g,'').length < 10) return err.textContent = '연락처를 확인해 주세요.';
-      var friend = $('apFriend').value.trim();
-      if (f.sg) {
-        var y = parseInt(String($('apYear').value).replace(/\D/g,''), 10);
-        if (y < 100) y += (y > 30 ? 1900 : 2000);
-        if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return err.textContent = '이 프로그램은 1990~2000년생 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
-        if (count === '2명' && !friend) return err.textContent = '함께 오는 친구 정보를 적어 주세요.';
-        var sgOk = Array.prototype.every.call(document.querySelectorAll('.ap-sg-chk'), function(c){ return c.checked; });
-        if (!sgOk) return err.textContent = '확인 사항 3가지에 모두 체크해 주세요.';
+    function check(p){
+      var f = cur;
+      if (!$(p+'Name').value.trim()) return '성함을 입력해 주세요.';
+      if (!birthLabel($(p+'Year').value)) return '출생년도를 4자리로 입력해 주세요. (예: 1990)';
+      if (f.job && !$(p+'Job').value.trim()) return '직업을 간단히 입력해 주세요.';
+      if ($(p+'Phone').value.replace(/\D/g,'').length < 10) return '연락처를 확인해 주세요.';
+      if (p === 'f') {
+        if (f.sg) {
+          var y = parseInt(String($('fYear').value).replace(/\D/g,''), 10);
+          if (y < 100) y += (y > 30 ? 1900 : 2000);
+          if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return '이 프로그램은 1990~2000년생 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
+          if (count === '2명' && !$('apFriend').value.trim()) return '함께 오는 친구 정보를 적어 주세요.';
+          var sgOk = Array.prototype.every.call(document.querySelectorAll('.ap-sg-chk'), function(c){ return c.checked; });
+          if (!sgOk) return '필수 확인 사항에 모두 체크해 주세요.';
+        }
+        if ($('apRet').checked && !$('apRetNote').value.trim()) return '재참여를 체크하셨다면 이전 참여 일정을 적어 주세요.';
       }
-      if (!f.sg && !$('apRefund').checked) return err.textContent = '취소·환불 규정 확인에 체크해 주세요.';
-      if (!$('apAgree').checked) return err.textContent = '개인정보 수집·이용에 동의해 주세요.';
-      err.textContent = '';
+      if (!$(p+'Agree').checked) return '개인정보 수집·이용에 동의해 주세요.';
+      return '';
+    }
 
-      var person = [name, birth, gender].concat(f.job ? [job] : []).join(' / ');
-      var mkt = $('apMkt').checked;
-      var ret = f === FORMS.party && $('apRet').checked;
+    function submit(p, btn){
+      if (sending) return;
+      var f = cur, err = $(p === 'w' ? 'apErrW' : 'apErrF'), msg = check(p);
+      err.textContent = msg; if (msg) return;
+      var wait = p === 'w';
+      var session = $('apSession').value;
+      var job = $(p+'Job').value.trim();
+      // 대기 신청은 성별 칸을 '남(대기)'로 적어 남은 자리 계산에서 빠지게 함
+      var person = [$(p+'Name').value.trim(), birthLabel($(p+'Year').value), gender + (wait ? '(대기)' : '')].concat(f.job ? [job] : []).join(' / ');
+      var mkt = $(p+'Mkt').checked;
+      var ret = !wait && f === FORMS.party && $('apRet').checked;
+      var retNote = ret ? $('apRetNote').value.trim().replace(/\s+/g, ' ') : '';
+      var phone = fmtPhone($(p+'Phone').value);
       var body = new URLSearchParams();
       body.append(f.f.agree, '동의');
-      body.append(f.f.person, person + (ret ? ' / 재참여' : '') + (mkt ? ' / 홍보수신동의' : ''));
+      body.append(f.f.person, person + (ret ? ' / 재참여(' + retNote + ')' : '') + (mkt ? ' / 홍보수신동의' : ''));
       body.append(f.f.phone, phone);
       body.append(f.f.session, session);
-      body.append(f.f.count, f.countMap ? f.countMap[count] : count);
-      if (f.sg) { body.append(f.f.confirm, f.confirmText); if (count === '2명' && friend) body.append(f.f.friend, friend); }
-      if (f.memo && memo) body.append(f.f.memo, memo);
+      var c = wait ? '1명' : count;
+      body.append(f.f.count, f.countMap ? f.countMap[c] : c);
+      if (f.sg) { body.append(f.f.confirm, f.confirmText); if (!wait && count === '2명') body.append(f.f.friend, $('apFriend').value.trim()); }
+      if (f.memo) { var memo = wait ? '대기 신청' : $('apMemo').value.trim(); if (memo) body.append(f.f.memo, memo); }
 
-      var btn = this; btn.disabled = true; btn.textContent = '보내는 중…';
+      sending = true; var label = btn.textContent; btn.disabled = true; btn.textContent = '보내는 중…';
       fetch('https://docs.google.com/forms/d/e/' + f.id + '/formResponse', { method:'POST', mode:'no-cors', body: body })
         .then(function(){
-          var formType = f === FORMS.party ? 'party' : (f === FORMS.sogaeting ? 'sogaeting' : 'tasting');
-          var src = {}; try { src = JSON.parse(sessionStorage.getItem('ws_src') || '{}'); } catch (e) {}
-          try { if (window.gtag) gtag('event', 'signup_submit', { form_type: formType, marketing_opt_in: mkt ? 'yes' : 'no', returning: ret ? 'yes' : 'no', session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
-          try { if (window.fbq) fbq('track', 'Lead', { content_category: formType, content_name: session.slice(0,100) }); } catch (e) {}
-          $('apSum').innerHTML = '<b>' + session.replace(/</g,'&lt;') + '</b><br>' + person.replace(/</g,'&lt;') + ' · ' + count;
-          $('apFormView').hidden = true; $('apDoneView').hidden = false;
-          btn.disabled = false; btn.textContent = '신청 완료하기';
+          if (!wait) {
+            var src = {}; try { src = JSON.parse(sessionStorage.getItem('ws_src') || '{}'); } catch (e) {}
+            try { if (window.gtag) gtag('event', 'signup_submit', { form_type: f.type, marketing_opt_in: mkt ? 'yes' : 'no', returning: ret ? 'yes' : 'no', session_label: session.slice(0,100), entry_source: src.utm_source || '(direct)', entry_campaign: src.utm_campaign || '(none)', entry_content: src.utm_content || '(none)', transport_type:'beacon' }); } catch (e) {}
+            try { if (window.fbq) fbq('track', 'Lead', { content_category: f.type, content_name: session.slice(0,100) }); } catch (e) {}
+          } else {
+            try { if (window.gtag) gtag('event', 'waitlist_submit', { form_type: f.type, session_label: session.slice(0,100), transport_type:'beacon' }); } catch (e) {}
+          }
+          var price = priceOf(session);
+          $('apDoneIcon').textContent = wait ? '🕯️' : '🥂';
+          $('apDoneTitle').textContent = wait ? '대기 신청이 접수됐어요' : '신청이 접수됐어요';
+          $('apDoneMsg').innerHTML = wait ? '취소 자리가 생기면 신청 순서대로 문자 드릴게요.<br>문자를 받으신 뒤 입금하시면 자리가 확정돼요.'
+            : ret ? '파티 기록을 확인한 뒤 입금하실 금액을 문자로 안내드려요.<br>문자를 받으신 뒤 입금하시면 예약이 확정돼요.'
+            : '신청 후 24시간 안에 아래 계좌로 입금하시면 예약이 확정돼요.<br>입금자명은 신청하신 성함으로 해 주세요.';
+          $('apDonePay').innerHTML = wait ? '' :
+            '<div class="ap-box"><div class="ap-price"><span>입금하실 금액</span><b>' + (ret ? '문자로 안내' : price + (count === '2명' ? ' × 2명' : '')) + '</b></div></div>' +
+            '<div class="ap-acct"><div><strong>카카오뱅크 3333046199952</strong><span>예금주 모영오 · 입금 계좌는 이것 하나뿐</span></div><button type="button" class="ap-copy">계좌 복사</button></div>';
+          $('apSum').textContent = session + ' · ' + person + (wait ? '' : ' · ' + count);
+          show('Done');
         })
-        .catch(function(){
-          btn.disabled = false; btn.textContent = '신청 완료하기';
-          err.innerHTML = '전송이 안 됐어요. 잠시 후 다시 시도하시거나 아래 구글폼으로 신청해 주세요.';
-        });
-    });
+        .catch(function(){ err.textContent = '전송이 안 됐어요. 잠시 후 다시 시도하시거나 구글폼으로 신청해 주세요.'; })
+        .then(function(){ sending = false; btn.disabled = false; btn.textContent = label; });
+    }
   })();
 </script>
 
-<script src="seats.js?v=1"></script>
+<script src="seats.js?v=2"></script>
 </body>
 </html>
