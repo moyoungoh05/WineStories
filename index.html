@@ -1050,10 +1050,10 @@
           $('apDoneIcon').textContent = wait ? '🕯️' : '🥂';
           $('apDoneTitle').textContent = wait ? '대기 신청이 접수됐어요' : '신청이 접수됐어요';
           $('apDoneMsg').innerHTML = wait ? '취소 자리가 생기면 신청 순서대로 문자 드릴게요.<br>문자를 받으신 뒤 입금하시면 자리가 확정돼요.'
-            : ret ? '파티 기록을 확인한 뒤 입금하실 금액을 문자로 안내드려요.<br>문자를 받으신 뒤 입금하시면 예약이 확정돼요.'
-            : '신청 후 24시간 안에 아래 계좌로 입금하시면 예약이 확정돼요.<br>입금자명은 신청하신 성함으로 해 주세요.';
+            : ret ? '<b>파티 재참여 확인 후 문자로 안내</b>드려요.<br>안내받은 금액을 입금하시면 예약이 확정돼요.'
+            : '24시간 안에 입금하시면 예약이 확정돼요.<br>입금자명은 신청하신 성함으로 해 주세요.';
           $('apDonePay').innerHTML = wait ? '' :
-            '<div class="ap-box"><div class="ap-price"><span>입금하실 금액</span><b>' + (ret ? '문자로 안내' : price + (count === '2명' ? ' × 2명' : '')) + '</b></div></div>' +
+            '<div class="ap-box"><div class="ap-price"><span>입금하실 금액</span><b>' + (ret ? '재참여 확인 후 안내' : price + (count === '2명' ? ' × 2명' : '')) + '</b></div></div>' +
             '<div class="ap-acct"><div><strong>카카오뱅크 3333046199952</strong><span>예금주 모영오 · 입금 계좌는 이것 하나뿐</span></div><button type="button" class="ap-copy">계좌 복사</button></div>';
           $('apSum').textContent = session + ' · ' + person + (wait ? '' : ' · ' + count);
           show('Done');
