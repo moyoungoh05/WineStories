@@ -370,7 +370,7 @@
           <div class="session-top"><span class="session-date">12.20 (일) 14:00~16:30</span><span class="session-dday" data-dday="2026-12-20">D-</span></div>
           <div class="session-title">Wine 소개팅 · 1회</div>
           <div class="session-desc">저녁 술자리는 조금 부담스럽고, 주말 낮에 새로운 사람과 천천히 이야기 나눠보고 싶다면. 둘씩 한 테이블에 앉아 25분마다 자리를 옮기며 네 번의 새로운 대화.</div>
-          <div class="session-tags"><span class="session-tag">90~00년생</span><span class="session-tag">남 8 · 여 8</span><span class="session-tag">와인 + 커피 + 브런치</span></div>
+          <div class="session-tags"><span class="session-tag">만 26~36세</span><span class="session-tag">남 8 · 여 8</span><span class="session-tag">와인 + 커피 + 브런치</span></div>
           <div class="session-meta">💌 Wine 소개팅 · 35,000원</div>
           <div class="session-cta">소개팅 신청하기 →</div>
         </a>
@@ -378,13 +378,13 @@
           <div class="session-top"><span class="session-date">12.27 (일) 14:00~16:30</span><span class="session-dday" data-dday="2026-12-27">D-</span></div>
           <div class="session-title">Wine 소개팅 · 2회</div>
           <div class="session-desc">저녁 술자리는 조금 부담스럽고, 주말 낮에 새로운 사람과 천천히 이야기 나눠보고 싶다면. 둘씩 한 테이블에 앉아 25분마다 자리를 옮기며 네 번의 새로운 대화.</div>
-          <div class="session-tags"><span class="session-tag">90~00년생</span><span class="session-tag">남 8 · 여 8</span><span class="session-tag">와인 + 커피 + 브런치</span></div>
+          <div class="session-tags"><span class="session-tag">만 26~36세</span><span class="session-tag">남 8 · 여 8</span><span class="session-tag">와인 + 커피 + 브런치</span></div>
           <div class="session-meta">💌 Wine 소개팅 · 35,000원</div>
           <div class="session-cta">소개팅 신청하기 →</div>
         </a>
       </div>
       <div class="empty-note program-past" hidden>다음 Wine 소개팅 일정은 곧 알려드릴게요 🍷</div>
-      <div class="program-rule">· 1990~2000년생 · 혼자 또는 같은 성별 친구와 2명<br>· 진행 중 연락처 교환 없음 · 서로 고른 분만 당일 21시 문자</div>
+      <div class="program-rule">· 만 26~36세 · 혼자 또는 같은 성별 친구와 2명<br>· 진행 중 연락처 교환 없음 · 서로 고른 분만 당일 21시 문자</div>
       <details class="rule-fold"><summary>진행 방식 · 취소·환불 규정</summary><div>혼자 오시면 현장에서 같은 성별끼리 짝을 지어드려요.<br>마지막에 대화를 더 나누고 싶은 분을 카드에 적어요(최대 3명).<br>취소·환불: 3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
     </div>
   </section>
@@ -769,7 +769,7 @@
     <div id="apStepForm" data-step hidden>
       <button type="button" class="ap-back" data-to="Guide">← 안내 다시 보기</button>
       <div class="ap-tag" id="apFormTag"></div>
-      <div class="ap-one" id="apSgNote" hidden>1990~2000년생 대상 · 함께 오는 친구도 같은 나이대</div>
+      <div class="ap-one" id="apSgNote" hidden>만 26~36세 대상 · 함께 오는 친구도 같은 나이대</div>
       <div class="ap-one" id="apPartyNote" hidden>Wine Party는 만 25~34세 대상이에요</div>
       <div class="ap-one" id="ap3040Note" hidden>만 35~45세 대상 · 입장 시 신분증·명함 확인 필수 (둘 다 지참)</div>
       <div data-person="f"></div>
@@ -1020,7 +1020,7 @@
         if (f.sg) {
           var y = parseInt(String($('fYear').value).replace(/\D/g,''), 10);
           if (y < 100) y += (y > 30 ? 1900 : 2000);
-          if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return '이 프로그램은 1990~2000년생 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
+          if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return '이 프로그램은 만 26~36세 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
           if (count === '2명' && !$('apFriend').value.trim()) return '함께 오는 친구 정보를 적어 주세요.';
           var sgOk = Array.prototype.every.call(document.querySelectorAll('.ap-sg-chk'), function(c){ return c.checked; });
           if (!sgOk) return '필수 확인 사항에 모두 체크해 주세요.';
