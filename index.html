@@ -166,6 +166,7 @@
   .feature-item h3{ font-size:14.5px; margin:0 0 3px; font-weight:600; }
   .feature-item p{ font-size:12.5px; color:var(--ink-soft); margin:0; }
 
+  [hidden]{ display:none !important; }
   .session-card{ display:block; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; transition:border-color .15s ease; }
   .session-card:active{ border-color:var(--accent); }
   .session-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -409,9 +410,12 @@
       document.querySelectorAll('[data-until]').forEach(function(card){
         if (now >= new Date(card.getAttribute('data-until'))) {
           card.hidden = true;
-          var note = card.closest('.panel-body').querySelector('.program-past');
-          if (note) note.hidden = false;
         }
+      });
+      // 패널 안 일정 카드가 모두 지났을 때만 '마감됐어요' 안내를 보입니다.
+      document.querySelectorAll('.program-past').forEach(function(note){
+        var cards = note.closest('.panel-body').querySelectorAll('.session-card[data-until]');
+        if (cards.length && Array.prototype.every.call(cards, function(c){ return c.hidden; })) note.hidden = false;
       });
     })();
   </script>
