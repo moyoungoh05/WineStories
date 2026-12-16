@@ -805,6 +805,13 @@
         <label class="ap-label" for="apFriend">함께 오는 친구 <small>(이름 / 출생년도 / 연락처)</small></label>
         <input class="ap-input" id="apFriend" placeholder="김친구 / 1996 / 010-0000-0000">
       </div>
+      <div id="apCompWrap" hidden>
+        <div class="ap-field"><span class="ap-label">함께 오시는 분 정보</span><div class="ap-one">2명 신청이라 동반자 정보를 함께 받아요. 자리 배치와 성비 확인에만 써요.</div></div>
+        <div class="ap-field"><label class="ap-label" for="cName">동반자 성함</label><input class="ap-input" id="cName" placeholder="홍길동"></div>
+        <div class="ap-field ap-row"><div><label class="ap-label" for="cYear">출생년도</label><input class="ap-input" id="cYear" inputmode="numeric" maxlength="4" placeholder="예: 1990"></div>
+          <div><label class="ap-label" for="cJob">직업</label><input class="ap-input" id="cJob" placeholder="예: 회사원"></div></div>
+        <div class="ap-field"><span class="ap-label">동반자 성별</span><div class="ap-seg" id="apCompGender"><button type="button" data-v="남">남성</button><button type="button" data-v="여">여성</button></div></div>
+      </div>
       <div class="ap-field" id="apMemoWrap">
         <label class="ap-label" for="apMemo">문의사항 <small>(선택)</small></label>
         <textarea class="ap-text" id="apMemo" rows="2"></textarea>
@@ -844,8 +851,9 @@
     var FORMS = {
       party: {
         id: '1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg', kicker: 'Wine Party', type: 'party',
-        f: { agree:'entry.1565692020', person:'entry.305142572', phone:'entry.915079776', session:'entry.351594491', count:'entry.423573061' },
-        job: true, memo: false, seats: true
+        f: { agree:'entry.1565692020', person:'entry.305142572', phone:'entry.915079776', session:'entry.351594491', count:'entry.423573061',
+             cName:'entry.1879316036', cYear:'entry.1814931388', cJob:'entry.913011278', cGender:'entry.1107220359' },
+        job: true, memo: false, seats: true, comp: true
       },
       tasting: {
         id: '1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ', kicker: 'Wine Class', type: 'tasting',
@@ -865,7 +873,7 @@
     var ACCOUNT = '3333046199952';
     var $ = function(id){ return document.getElementById(id); };
     var sheet = document.querySelector('.ap-sheet');
-    var bd = $('apBackdrop'), cur = null, gender = '', count = '1명', ageWarned = false, sending = false;
+    var bd = $('apBackdrop'), cur = null, gender = '', count = '1명', compGender = '', ageWarned = false, sending = false;
 
     // 성함·출생년도·직업·연락처, 동의 칸: 신청서와 대기 신청서에서 함께 씀
     function personHTML(p){
@@ -941,6 +949,9 @@
       $('apSgAgrees').hidden = !form.sg; $('apSgNote').hidden = !form.sg;
       $('apRetWrap').hidden = form !== FORMS.party; $('apRetNoteWrap').hidden = true;
       $('apFriendWrap').hidden = true;
+      $('apCompWrap').hidden = true; compGender = '';
+      ['cName','cYear','cJob'].forEach(function(id){ $(id).value = ''; });
+      $('apCompGender').querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
       $('apGuideGo').disabled = true;
       $('apRuleT').textContent = form.type === 'tasting' ? '지인 양도는 전날까지 가능' : '같은 성별 지인 양도는 전날까지 가능';
       $('apPerk').textContent = form === FORMS.party ? '재참여 10,000원 · 친구 동반 시 각 5,000원 할인' : '';
@@ -1007,6 +1018,12 @@
         count = b.getAttribute('data-v');
         $('apCount').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
         $('apFriendWrap').hidden = !(cur.sg && count === '2명');
+        $('apCompWrap').hidden = !(cur.comp && count === '2명');
+        return;
+      }
+      if (b.closest('#apCompGender')) {
+        compGender = b.getAttribute('data-v');
+        $('apCompGender').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
         return;
       }
       if (b.dataset.to) {
@@ -1056,6 +1073,12 @@
           if (y2 < 100) y2 += (y2 > 30 ? 1900 : 2000);
           if ((y2 < 1992 || y2 > 2001) && !ageWarned) { ageWarned = true; return 'Wine Party는 만 25~34세 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
         }
+        if (f.comp && count === '2명') {
+          if (!$('cName').value.trim()) return '함께 오시는 분 성함을 입력해 주세요.';
+          if (!birthLabel($('cYear').value)) return '함께 오시는 분 출생년도를 4자리로 입력해 주세요. (예: 1990)';
+          if (!$('cJob').value.trim()) return '함께 오시는 분 직업을 간단히 입력해 주세요.';
+          if (!compGender) return '함께 오시는 분 성별을 선택해 주세요.';
+        }
         if ($('apRet').checked && !$('apRetNote').value.trim()) return '재참여를 체크하셨다면 이전 참여 일정을 적어 주세요.';
       }
       if (!$(p+'Agree').checked) return '개인정보 수집·이용에 동의해 주세요.';
@@ -1083,6 +1106,14 @@
       var c = wait ? '1명' : count;
       body.append(f.f.count, f.countMap ? f.countMap[c] : c);
       if (f.sg) { body.append(f.f.confirm, f.confirmText); if (!wait && count === '2명') body.append(f.f.friend, $('apFriend').value.trim()); }
+      // 구글폼은 '2명'이면 2쪽(동반자 정보)으로 넘어가므로, 2쪽 답과 함께 pageHistory=0,1을 보냅니다
+      if (f.comp && !wait && count === '2명') {
+        body.append(f.f.cName, $('cName').value.trim());
+        body.append(f.f.cYear, birthLabel($('cYear').value));
+        body.append(f.f.cJob, $('cJob').value.trim());
+        body.append(f.f.cGender, compGender);
+        body.append('pageHistory', '0,1');
+      }
       if (f.memo) { var memo = wait ? '대기 신청' : $('apMemo').value.trim(); if (memo) body.append(f.f.memo, memo); }
 
       sending = true; var label = btn.textContent; btn.disabled = true; btn.textContent = '보내는 중…';
