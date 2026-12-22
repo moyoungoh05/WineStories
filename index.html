@@ -527,7 +527,7 @@
       { mo:11, day:18, h:20, m:0 , icon:'🥂', cat:'Wine Party',          title:'30·40 Wine Party',               desc:'한 주를 잘 버틴 금요일, 와인 한 잔으로 마무리해요.', tag:'만 35~45세',            price:45000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F18%28%EA%B8%88%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2845%2C000%EC%9B%90%29' },
       { mo:11, day:19, h:20, m:0 , icon:'🍾', cat:'Wine Party',          title:'Wine Party',                     desc:'편하게 어울리는 와인 소셜 파티',            tag:'만 25~34세', price:29000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F19%28%ED%86%A0%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2829%2C000%EC%9B%90%29' },
       { mo:11, day:25, h:20, m:0 , icon:'🎄', cat:'Wine Party',          title:'30·40 Christmas Solo Wine Party', desc:'혼자 와도 괜찮은 30·40의 크리스마스 와인 파티', tag:'만 35~45세', price:55000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F25(%EA%B8%88)%2020%3A00%20%C2%B7%2030%C2%B740%20Christmas%20Solo%20Wine%20Party%20(55%2C000%EC%9B%90)' },
-      { mo:11, day:31, h:21, m:30, icon:'🎆', cat:'Wine Party',          title:'Countdown Wine Party',           desc:'저녁 약속 끝나고 와도 늦지 않은 새해 카운트다운 · 새벽 1시 종료', tag:'만 30~45세', price:55000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F31(%EB%AA%A9)%2021%3A30%20%C2%B7%20Countdown%20Wine%20Party%20(55%2C000%EC%9B%90)' },
+      { mo:11, day:31, h:21, m:30, icon:'🎆', cat:'Wine Party',          title:'Countdown Wine Party',           desc:'저녁 약속 끝나고 와도 늦지 않은 새해 카운트다운 · 새벽 1시 종료', tag:'만 30~45세', price:55000, early:{ price:45000, from:'2026-12-26T00:00:00+09:00', until:'2026-12-28T00:00:00+09:00', key:'12/31(목) 21:30 · Countdown' }, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F31(%EB%AA%A9)%2021%3A30%20%C2%B7%20Countdown%20Wine%20Party%20(55%2C000%EC%9B%90)' },
       // ---- 2027년 1월 (mo:12 = 다음 해 1월) ----
       { mo:12, day:5, h:19, m:0, icon:'🍷', cat:'Wine Session', title:'새해 버블: 샴페인 vs 크레망 vs 까바', desc:'샴페인·크레망·까바, 세 가지 버블을 비교 시음해요', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F5%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Session%20-%20%EC%83%88%ED%95%B4%20%EB%B2%84%EB%B8%94%3A%20%EC%83%B4%ED%8E%98%EC%9D%B8%20vs%20%ED%81%AC%EB%A0%88%EB%A7%9D%20vs%20%EA%B9%8C%EB%B0%94%20%2835%2C000%EC%9B%90%29' },
       { mo:12, day:12, h:19, m:0, icon:'✨', cat:'Blind Wine Session', title:'블라인드 시음회', desc:'라벨 없이, 오직 향과 맛으로 승부하는 시간', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F12%28%ED%99%94%29%2019%3A00%20%C2%B7%20Blind%20Wine%20Session%20-%20%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%20%EC%99%80%EC%9D%B8%20%EC%8B%9C%EC%9D%8C%ED%9A%8C%20%2835%2C000%EC%9B%90%29' },
@@ -555,6 +555,25 @@
 
     function isParty(e){ return e.cat === 'Wine Party'; }
 
+    // 얼리버드: 한국 시간 기준 from 이상 ~ until 미만에만 할인가 (테스트: 주소 뒤 ?now=2026-12-27T23:59:00%2B09:00)
+    function nowMs(){
+      var q = location.search.match(/[?&]now=([^&]+)/);
+      return q ? Date.parse(decodeURIComponent(q[1])) : Date.now();
+    }
+    function earlyOn(e){
+      if(!e || !e.early) return false;
+      var t = nowMs();
+      return t >= Date.parse(e.early.from) && t < Date.parse(e.early.until);
+    }
+    window.wsEarlyPrice = function(session){
+      var ev = EVENTS.filter(function(e){ return e.early && String(session).indexOf(e.early.key)===0; })[0];
+      return (ev && earlyOn(ev)) ? ev.early.price : null;
+    };
+    function priceLabel(e){
+      if(earlyOn(e)) return '<s style="opacity:.55">'+e.price.toLocaleString('ko-KR')+'원</s> <b>얼리버드 '+e.early.price.toLocaleString('ko-KR')+'원</b> · 12/27(일) 자정까지';
+      return e.price.toLocaleString('ko-KR')+'원';
+    }
+
     function cardHtml(x, now){
       var e = x.e, dt = x.dt;
       var dateLabel = (dt.getMonth()+1)+'.'+e.day+' ('+DOW[dt.getDay()]+') '+pad(e.h)+':'+pad(e.m);
@@ -571,7 +590,7 @@
         '<div class="session-title">'+e.title+'</div>'+
         '<div class="session-desc">'+e.desc+'</div>'+
         (e.tag ? '<div class="session-tags"><span class="session-tag">'+e.tag+'</span></div>' : '')+
-        '<div class="session-meta">'+e.icon+' '+e.cat+' · '+e.price.toLocaleString('ko-KR')+'원</div>'+
+        '<div class="session-meta">'+e.icon+' '+e.cat+' · '+priceLabel(e)+'</div>'+
         '<div class="session-cta">신청하기 →</div>'+
       '</a>';
     }
@@ -914,6 +933,8 @@
       return typeof v === 'number' ? v : null;
     }
     function priceOf(session){
+      var eb = window.wsEarlyPrice ? window.wsEarlyPrice(session) : null;
+      if(eb) return eb.toLocaleString('ko-KR') + '원 (얼리버드)';
       var m = String(session).match(/([\d,]+)원/);
       return m ? m[1] + '원' : '';
     }
