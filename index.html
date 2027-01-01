@@ -188,7 +188,14 @@
   .session-tag{ font-size:11px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:3px 8px; }
   .session-card.is-closed{ opacity:.5; cursor:default; }
   .session-card.is-closed .session-dday, .session-card.is-closed .session-cta{ color:var(--ink-soft); }
-  .session-card.feature-3040{ border:2px solid var(--accent); }
+  .session-card.feature-class{ border:2px solid var(--tool-sessions); }
+  .price-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .price-box{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 10px; text-align:center; display:flex; flex-direction:column; gap:2px; }
+  .price-box span{ font-size:12.5px; color:var(--ink-soft); }
+  .price-box b{ font-size:20px; color:var(--ink); }
+  .price-box small{ font-size:11.5px; color:var(--ink-faint); }
+  .price-box.best{ border:2px solid var(--accent); }
+  .price-box.best small{ color:var(--accent); font-weight:600; }
   .session-card.feature-sg{ border:2px solid var(--gold); }
   .feature-sg .session-title, .feature-sg .session-cta{ color:var(--gold); }
   .rule-fold{ font-size:13px; color:var(--ink-soft); background:var(--surface-2); border-radius:12px; padding:11px 14px; margin-top:10px; }
@@ -242,17 +249,22 @@
       </a>
       <a class="tool-card" href="#sessions-party" style="--tool-color:var(--tool-party);--tool-bg:var(--tool-party-soft);">
         <span class="tool-icon">🎉</span>
-        <span class="tool-text"><span class="tool-title">파티 일정</span><span class="tool-sub">12/31 Countdown · 1월 파티</span></span>
+        <span class="tool-text"><span class="tool-title">파티 일정</span><span class="tool-sub">금 Wine Party · 토 30·40 Wine Party</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#program-3040" style="--tool-color:var(--accent);--tool-bg:var(--accent-soft);">
-        <span class="tool-icon">🎆</span>
-        <span class="tool-text"><span class="tool-title">Countdown Party</span><span class="tool-sub">NEW · 12/31(목) 밤 9시 30분 · 만 30~45세</span></span>
+        <span class="tool-icon">🥂</span>
+        <span class="tool-text"><span class="tool-title">30·40 Wine Party</span><span class="tool-sub">매주 토요일 밤 8시 · 만 35~45세</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#program-sogaeting" style="--tool-color:var(--gold);--tool-bg:var(--gold-soft);">
         <span class="tool-icon">💌</span>
-        <span class="tool-text"><span class="tool-title">Wine 소개팅</span><span class="tool-sub">NEW · 12/27(일) 오후 2시</span></span>
+        <span class="tool-text"><span class="tool-title">Wine 소개팅</span><span class="tool-sub">NEW · 4:4 · 주말 오후 90분 · 30대 / 40대</span></span>
+        <span class="tool-chev">›</span>
+      </a>
+      <a class="tool-card" href="#program-class" style="--tool-color:var(--tool-sessions);--tool-bg:var(--tool-sessions-soft);">
+        <span class="tool-icon">🍽️</span>
+        <span class="tool-text"><span class="tool-title">Wine Class</span><span class="tool-sub">NEW · 수요일 저녁 · 4주 과정 · 와인 취향 찾기</span></span>
         <span class="tool-chev">›</span>
       </a>
       <a class="tool-card" href="#blog" style="--tool-color:var(--tool-blog);--tool-bg:var(--tool-blog-soft);">
@@ -316,7 +328,7 @@
   <section class="panel" id="panel-sessions-party" data-title="파티 일정">
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">파티 일정</span></div>
     <div class="panel-body">
-      <div class="empty-note">🎆 12/31 Countdown · 만 30~45세<br>🥂 1월 30·40 Wine Party (토) · 만 35~45세<br>🥳 1월 Wine Party (금) · 만 25~34세</div>
+      <div class="empty-note">🥳 Wine Party (금) · 만 25~34세<br>🥂 30·40 Wine Party (토) · 만 35~45세</div>
       <div class="perk-note">🎁 재참여 <b>10,000원</b> · 친구 동반 시 각 <b>5,000원</b> 할인</div>
       <p class="lede" id="sessionsLedeParty">가까운 순서로 보여드려요.</p>
 
@@ -330,26 +342,17 @@
     </div>
   </section>
 
-  <!-- ===== Panel: Countdown Party (메인 · 30·40 패널 자리, id는 기존 링크 유지) ===== -->
-  <section class="panel" id="panel-program-3040" data-title="Countdown Party">
-    <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">Countdown Party</span></div>
+  <!-- ===== Panel: 30·40 Wine Party (id는 기존 링크 유지) ===== -->
+  <section class="panel" id="panel-program-3040" data-title="30·40 Wine Party">
+    <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">30·40 Wine Party</span></div>
     <div class="panel-body">
-      <p class="lede">올해 마지막 한 시간, 처음 만난 또래들과 10, 9, 8… 같이 세요. 저녁 약속 끝나고 와도 늦지 않게 밤 9시 30분에 시작해요.</p>
-      <div class="perk-note">🪪 만 30~45세 대상 · 입장 시 <b>신분증과 명함 또는 사원증 확인이 필수</b>예요. 꼭 챙겨 와 주세요.</div>
-      <div class="btn-stack">
-        <a class="session-card feature-3040" data-until="2026-12-31T21:30" href="https://docs.google.com/forms/d/e/1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg/viewform?usp=pp_url&entry.351594491=12%2F31(%EB%AA%A9)%2021%3A30%20%C2%B7%20Countdown%20Wine%20Party%20(55%2C000%EC%9B%90)" target="_blank" rel="noopener">
-          <div class="session-top"><span class="session-date">12.31 (목) 21:30</span><span class="session-dday" data-dday="2026-12-31">D-</span></div>
-          <div class="session-title">🎆 Countdown Wine Party</div>
-          <div class="session-desc">저녁 약속 끝나고 와도 늦지 않은 새해 카운트다운 · 새벽 1시 종료</div>
-          <div class="session-tags"><span class="session-tag">만 30~45세</span><span class="session-tag">남 12 · 여 12</span><span class="session-tag">와인 + 샤퀴테리·치즈</span></div>
-          <div class="session-meta">🎆 Countdown Party · 55,000원</div>
-          <div class="session-cta">신청하기 →</div>
-        </a>
-      </div>
-      <div class="perk-note" data-until="2026-12-31T21:30">🎁 재참여 <b>10,000원</b> · 친구 동반 시 각 <b>5,000원</b> 할인</div>
-      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
-      <a class="btn btn-ghost" data-until="2026-12-31T21:30" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 폼이 번거롭다면 인스타 DM으로 신청하기</a>
-      <div class="empty-note program-past" hidden>이번 Countdown Party는 마감됐어요. 다음 일정은 곧 알려드릴게요 🍷</div>
+      <p class="lede">30·40을 위한 편안한 토요일 밤 와인 소셜 파티예요. 혼자 오셔도 호스트가 자연스럽게 테이블을 이어 드려요.</p>
+      <div class="perk-note">🪪 만 35~45세 대상 · 입장 시 <b>신분증과 명함 또는 사원증 확인이 필수</b>예요.</div>
+      <p class="lede" id="sessionsLede3040">가까운 순서로 보여드려요.</p>
+      <div class="btn-stack" id="sessionList3040"></div>
+      <div class="perk-note">🎁 재참여 <b>10,000원</b> · 친구 동반 시 각 <b>5,000원</b> 할인</div>
+      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도은 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
+      <a class="btn btn-ghost" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 폼이 번거롭다면 인스타 DM으로 신청하기</a>
     </div>
   </section>
 
@@ -357,44 +360,39 @@
   <section class="panel" id="panel-program-sogaeting" data-title="Wine 소개팅">
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">Wine 소개팅</span></div>
     <div class="panel-body">
-      <p class="lede">파티와 다른 프로그램이에요. 주말 낮 2시, 25분씩 테이블을 옮기며 대화하고, 서로 고른 분끼리만 연락처를 전해드려요.</p>
-      <div class="btn-stack">
-        <a class="session-card feature-sg" data-until="2026-12-27T14:00" href="https://docs.google.com/forms/d/e/1FAIpQLSeAxe_-u_7fCWuNCeXdQf5rbnRm4f_Epra0AhDmvjMXVfL08A/viewform?usp=pp_url&entry.351594491=12%2F27(%EC%9D%BC)%2014%3A00%20%C2%B7%20Wine%20%EC%86%8C%EA%B0%9C%ED%8C%85%20(35%2C000%EC%9B%90)" target="_blank" rel="noopener">
-          <div class="session-top"><span class="session-date">12.27 (일) 14:00~16:30</span><span class="session-dday" data-dday="2026-12-27">D-</span></div>
-          <div class="session-title">Wine 소개팅</div>
-          <div class="session-desc">저녁 술자리는 조금 부담스럽고, 주말 낮에 새로운 사람과 천천히 이야기 나눠보고 싶다면. 둘씩 한 테이블에 앉아 25분마다 자리를 옮기며 네 번의 새로운 대화.</div>
-          <div class="session-tags"><span class="session-tag">만 34~45세</span><span class="session-tag">남 8 · 여 8</span><span class="session-tag">와인 + 커피 + 브런치</span></div>
-          <div class="session-meta">💌 Wine 소개팅 · 35,000원</div>
-          <div class="session-cta">소개팅 신청하기 →</div>
-        </a>
+      <p class="lede">주말 오후 90분, 남 4 · 여 4가 와인 한 잔과 함께 1:1로 자리를 바꿔 가며 이야기 나눠요. 서로 고른 분끼리만 연락처를 전해 드려요.</p>
+      <div class="session-card feature-sg" aria-disabled="true">
+        <div class="session-title">Wine 소개팅</div>
+        <div class="session-desc">저녁 술자리는 조금 부담스럽고, 주말 낮에 새로운 사람과 천천히 이야기 나눠 보고 싶다면. 라운드마다 다른 와인과 함께 네 번의 1:1 대화.</div>
+        <div class="session-tags"><span class="session-tag">30대 회차 · 만 30~39세</span><span class="session-tag">40대 회차 · 만 40~45세</span><span class="session-tag">남 4 · 여 4</span><span class="session-tag">90분</span></div>
+        <div class="session-meta">💌 Wine 소개팅 · 39,000원</div>
       </div>
-      <div class="empty-note program-past" hidden>다음 Wine 소개팅 일정은 곧 알려드릴게요 🍷</div>
-      <div class="program-rule">· 만 34~45세 · 혼자 또는 같은 성별 친구와 2명<br>· 진행 중 연락처 교환 없음 · 서로 고른 분만 당일 21시 문자</div>
-      <details class="rule-fold"><summary>진행 방식 · 취소·환불 규정</summary><div>혼자 오시면 현장에서 같은 성별끼리 짝을 지어드려요.<br>마지막에 대화를 더 나누고 싶은 분을 카드에 적어요(최대 3명).<br>취소·환불: 3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
+      <div class="empty-note">1월 일정은 곧 안내드려요. 먼저 알림을 받고 싶다면 DM 주세요 🍷</div>
+      <div class="program-rule">· 30대 / 40대 회차를 나눠 진행해요 · 혼자 또는 같은 성별 친구와 2명<br>· 진행 중 연락처 교환 없음 · 서로 고른 분만 당일 문자로 안내</div>
+      <details class="rule-fold"><summary>진행 방식 · 취소·환불 규정</summary><div>웰컴 와인 → 1:1 대화 4라운드(라운드마다 다른 와인) → 다 같이 한 잔 → 마음에 든 분 적기 순서로 진행해요.<br>취소·환불: 3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 같은 성별 지인 양도는 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
+      <a class="btn btn-ghost" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 인스타 DM으로 일정 알림 받기</a>
     </div>
   </section>
 
-  <script>
-    (function(){
-      var now = new Date();
-      document.querySelectorAll('[data-dday]').forEach(function(el){
-        var p = el.getAttribute('data-dday').split('-');
-        var t = new Date(+p[0], +p[1]-1, +p[2]);
-        var d = Math.round((t - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-        el.textContent = d === 0 ? '오늘' : (d === 1 ? '내일' : 'D-' + d);
-      });
-      document.querySelectorAll('[data-until]').forEach(function(card){
-        if (now >= new Date(card.getAttribute('data-until'))) {
-          card.hidden = true;
-        }
-      });
-      // 패널 안 일정 카드가 모두 지났을 때만 '마감됐어요' 안내를 보입니다.
-      document.querySelectorAll('.program-past').forEach(function(note){
-        var cards = note.closest('.panel-body').querySelectorAll('.session-card[data-until]');
-        if (cards.length && Array.prototype.every.call(cards, function(c){ return c.hidden; })) note.hidden = false;
-      });
-    })();
-  </script>
+  <!-- ===== Panel: Wine Class (수요일 4주 과정) ===== -->
+  <section class="panel" id="panel-program-class" data-title="Wine Class">
+    <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">Wine Class</span></div>
+    <div class="panel-body">
+      <p class="lede">수요일 저녁, 맛있는 저녁과 와인을 함께하며 내 와인 취향을 찾아가는 4주 과정이에요. 같은 멤버와 매주 만나는 작은 정기 모임처럼 즐겨요.</p>
+      <div class="session-card feature-class" aria-disabled="true">
+        <div class="session-title">4주 과정 · 와인 취향 찾기</div>
+        <div class="session-desc">1주 드라이 vs 스위트, 내 입맛 찾기 · 2주 화이트 품종 · 3주 레드 품종 · 4주 블라인드로 내 취향 와인 고르기</div>
+        <div class="session-tags"><span class="session-tag">매주 수요일 저녁</span><span class="session-tag">와인 + 저녁 식사</span><span class="session-tag">만 45세 이하 성인</span></div>
+      </div>
+      <div class="price-grid">
+        <div class="price-box best"><span>4주 과정 (4회)</span><b>180,000원</b><small>회당 45,000원</small></div>
+        <div class="price-box"><span>1회 참석</span><b>55,000원</b><small>원하는 주차만</small></div>
+      </div>
+      <div class="empty-note">첫 과정 일정은 곧 안내드려요. 먼저 자리를 알아보고 싶다면 DM 주세요 🍷</div>
+      <details class="rule-fold"><summary>취소·환불 규정</summary><div>3일 전까지 전액 · 2일 전~전날 50%<br>당일·노쇼 환불 없음 · 지인 양도은 전날까지<br><a class="rule-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfqlo6eho1T5FFG6DXMeHpWsw8aYoLy_MyIJnxkBgJpW3h2pg/viewform" target="_blank" rel="noopener">취소·양도 요청하기 →</a></div></details>
+      <a class="btn btn-ghost" href="https://ig.me/m/salon_de_solnae" target="_blank" rel="noopener">💬 인스타 DM으로 문의하기</a>
+    </div>
+  </section>
 
   <!-- ===== Panel: Blog ===== -->
   <section class="panel" id="panel-blog" data-title="Wine Stories">
@@ -403,19 +401,19 @@
       <p class="lede">이번 달 세션과 함께 읽으면 좋은 품종 이야기예요.</p>
       <div class="btn-stack">
         <a class="blog-card" href="https://blog.naver.com/salon_de_solnae/224345084485" target="_blank" rel="noopener">
-          <span class="blog-tag">9.5 USA Wine 클래스와 함께</span>
+          <span class="blog-tag">레드 품종</span>
           <h3>카베르네 쇼비뇽</h3>
           <p class="teaser">포도의 왕이라 불리는 이유가 있어요. 진한 색과 단단한 타닌(떫은맛을 내는 성분), 시간이 지날수록 깊어지는 향까지 정리했어요.</p>
           <span class="read-more">블로그에서 이어보기 →</span>
         </a>
         <a class="blog-card" href="https://blog.naver.com/salon_de_solnae/224345191728" target="_blank" rel="noopener">
-          <span class="blog-tag">9.19 페어링 시음회와 함께</span>
+          <span class="blog-tag">화이트 품종</span>
           <h3>쇼비뇽블랑</h3>
           <p class="teaser">상큼한 산미와 허브 향이 매력인 화이트 품종이에요. 염소치즈와의 궁합을 이야기했어요.</p>
           <span class="read-more">블로그에서 이어보기 →</span>
         </a>
         <a class="blog-card" href="https://blog.naver.com/salon_de_solnae/224405098203" target="_blank" rel="noopener">
-          <span class="blog-tag">9.25 추석 페어링 시음회와 함께</span>
+          <span class="blog-tag">레드 품종 · 페어링</span>
           <h3>쉬라즈</h3>
           <p class="teaser">후추 향이 매력적인 품종이에요. 갈비찜처럼 간장 양념이 진한 음식과 유독 잘 맞는 이유를 풀어봤어요.</p>
           <span class="read-more">블로그에서 이어보기 →</span>
@@ -425,7 +423,6 @@
     </div>
   </section>
 
-  <!-- ===== Panel: Visit ===== -->
   <!-- ===== Panel: Contact ===== -->
   <section class="panel" id="panel-contact" data-title="문의하기">
     <div class="panel-head"><button class="back-btn" onclick="goHome()">←</button><span class="panel-title">문의하기</span></div>
@@ -465,28 +462,24 @@
 
   // ---- 시음회·파티 일정: 가장 가까운 순으로 자동 정렬 + 지난 일정 자동 제외 ----
   (function(){
-    var YEAR = 2026;
+    var YEAR = 2027;
     var DOW = ['일','월','화','수','목','금','토'];
-    // 12월 파티 폼 (12월 파티 신청 / 응답 시트 연결)
-    var DEC_PARTY_FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg/viewform';
-    var DEC_FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ/viewform';
+    // mo: 0=1월 … 11=12월
+    var PARTY_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSciL7kY-JEG9aWW1ny6xiVZzATA2ZOp3UqNlhdfrgrl8prnlg/viewform';
+    var TASTING_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe61uVc0Po6x5OYEeJBsmyFr1IMW8G3zX0bqYPQQFiPIcodmQ/viewform';
     var EVENTS = [
-      // ---- 12월 시음회 ----
-      { mo:11, day:29, h:19, m:0,  icon:'🍇', cat:'Wine Varietal', title:'리슬링 vs 게뷔르츠트라미너', desc:'아로마틱 화이트 두 품종을 비교 시음하는 시간', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=12%2F29(%ED%99%94)%2019%3A00%20%C2%B7%20Wine%20Varietal%20-%20%EB%A6%AC%EC%8A%AC%EB%A7%81%20vs%20%EA%B2%8C%EB%B7%94%EB%A5%B4%EC%B8%A0%ED%8A%B8%EB%9D%BC%EB%AF%B8%EB%84%88%20(35%2C000%EC%9B%90)' },
-      // ---- 12월 파티 ----
-      { mo:11, day:31, h:21, m:30, icon:'🎆', cat:'Wine Party',          title:'Countdown Wine Party',           desc:'저녁 약속 끝나고 와도 늦지 않은 새해 카운트다운 · 새벽 1시 종료', tag:'만 30~45세', price:55000, early:{ price:45000, from:'2026-12-26T00:00:00+09:00', until:'2026-12-28T00:00:00+09:00', key:'12/31(목) 21:30 · Countdown' }, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=12%2F31(%EB%AA%A9)%2021%3A30%20%C2%B7%20Countdown%20Wine%20Party%20(55%2C000%EC%9B%90)' },
-      // ---- 2027년 1월 (mo:12 = 다음 해 1월) ----
-      { mo:12, day:5, h:19, m:0, icon:'🍷', cat:'Wine Session', title:'새해 버블: 샴페인 vs 크레망 vs 까바', desc:'샴페인·크레망·까바, 세 가지 버블을 비교 시음해요', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F5%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Session%20-%20%EC%83%88%ED%95%B4%20%EB%B2%84%EB%B8%94%3A%20%EC%83%B4%ED%8E%98%EC%9D%B8%20vs%20%ED%81%AC%EB%A0%88%EB%A7%9D%20vs%20%EA%B9%8C%EB%B0%94%20%2835%2C000%EC%9B%90%29' },
-      { mo:12, day:12, h:19, m:0, icon:'✨', cat:'Blind Wine Session', title:'블라인드 시음회', desc:'라벨 없이, 오직 향과 맛으로 승부하는 시간', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F12%28%ED%99%94%29%2019%3A00%20%C2%B7%20Blind%20Wine%20Session%20-%20%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%20%EC%99%80%EC%9D%B8%20%EC%8B%9C%EC%9D%8C%ED%9A%8C%20%2835%2C000%EC%9B%90%29' },
-      { mo:12, day:16, h:13, m:0, icon:'🎨', cat:'Drawing Wine Session', title:'Drawing Coffee & Wine', desc:'번호대로 칠하는 쉬운 드로잉, 와인·커피와 다과', tag:'정원 10명 · 그림 실력 몰라도 OK', price:55000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F16%28%ED%86%A0%29%2013%3A00%20%C2%B7%20Drawing%20Coffee%20%26%20Wine%20%2855%2C000%EC%9B%90%29' },
-      { mo:12, day:19, h:19, m:0, icon:'🍷', cat:'Wine Session', title:'칠레 vs 아르헨티나 Wine 시음회', desc:'안데스를 사이에 둔 두 나라, 신대륙 와인 비교', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F19%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Session%20-%20%EC%B9%A0%EB%A0%88%20vs%20%EC%95%84%EB%A5%B4%ED%97%A8%ED%8B%B0%EB%82%98%20%2835%2C000%EC%9B%90%29' },
-      { mo:12, day:26, h:19, m:0, icon:'🍇', cat:'Wine Varietal', title:'메를로 vs 카베르네 프랑', desc:'부드러움과 향긋함, 두 레드 품종 비교 시음', price:35000, form:DEC_FORM_BASE+'?usp=pp_url&entry.338746340=1%2F26%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Varietal%20-%20%EB%A9%94%EB%A5%BC%EB%A1%9C%20vs%20%EC%B9%B4%EB%B2%A0%EB%A5%B4%EB%84%A4%20%ED%94%84%EB%9E%91%20%2835%2C000%EC%9B%90%29' },
-      { mo:12, day:9, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F9%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
-      { mo:12, day:16, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F16%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
-      { mo:12, day:23, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F23%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
-      { mo:12, day:30, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F30%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
-      { mo:12, day:15, h:20, m:0, icon:'🍾', cat:'Wine Party', title:'Wine Party', desc:'편하게 어울리는 와인 소셜 파티', tag:'만 25~34세', price:29000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F15%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2829%2C000%EC%9B%90%29' },
-      { mo:12, day:29, h:20, m:0, icon:'🍾', cat:'Wine Party', title:'Wine Party', desc:'편하게 어울리는 와인 소셜 파티', tag:'만 25~34세', price:29000, form:DEC_PARTY_FORM_BASE+'?usp=pp_url&entry.351594491=1%2F29%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2829%2C000%EC%9B%90%29' },
+      // ---- 1월 ----
+      { mo:0, day:5, h:19, m:0, icon:'🍷', cat:'Wine Session', title:'새해 버블: 샴페인 vs 크레망 vs 까바', desc:'샴페인·크레망·까바, 세 가지 버블을 비교 시음해요', price:35000, form:TASTING_FORM+'?usp=pp_url&entry.338746340=1%2F5%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Session%20-%20%EC%83%88%ED%95%B4%20%EB%B2%84%EB%B8%94%3A%20%EC%83%B4%ED%8E%98%EC%9D%B8%20vs%20%ED%81%AC%EB%A0%88%EB%A7%9D%20vs%20%EA%B9%8C%EB%B0%94%20%2835%2C000%EC%9B%90%29' },
+      { mo:0, day:12, h:19, m:0, icon:'✨', cat:'Blind Wine Session', title:'블라인드 시음회', desc:'라벨 없이, 오직 향과 맛으로 승부하는 시간', price:35000, form:TASTING_FORM+'?usp=pp_url&entry.338746340=1%2F12%28%ED%99%94%29%2019%3A00%20%C2%B7%20Blind%20Wine%20Session%20-%20%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%20%EC%99%80%EC%9D%B8%20%EC%8B%9C%EC%9D%8C%ED%9A%8C%20%2835%2C000%EC%9B%90%29' },
+      { mo:0, day:16, h:13, m:0, icon:'🎨', cat:'Drawing Wine Session', title:'Drawing Coffee & Wine', desc:'번호대로 칠하는 쉬운 드로잉, 와인·커피와 다과', tag:'정원 10명 · 그림 실력 몰라도 OK', price:55000, form:TASTING_FORM+'?usp=pp_url&entry.338746340=1%2F16%28%ED%86%A0%29%2013%3A00%20%C2%B7%20Drawing%20Coffee%20%26%20Wine%20%2855%2C000%EC%9B%90%29' },
+      { mo:0, day:19, h:19, m:0, icon:'🍷', cat:'Wine Session', title:'칠레 vs 아르헨티나 Wine 시음회', desc:'안데스를 사이에 둔 두 나라, 신대륙 와인 비교', price:35000, form:TASTING_FORM+'?usp=pp_url&entry.338746340=1%2F19%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Session%20-%20%EC%B9%A0%EB%A0%88%20vs%20%EC%95%84%EB%A5%B4%ED%97%A8%ED%8B%B0%EB%82%98%20%2835%2C000%EC%9B%90%29' },
+      { mo:0, day:26, h:19, m:0, icon:'🍇', cat:'Wine Varietal', title:'메를로 vs 카베르네 프랑', desc:'부드러움과 향긋함, 두 레드 품종 비교 시음', price:35000, form:TASTING_FORM+'?usp=pp_url&entry.338746340=1%2F26%28%ED%99%94%29%2019%3A00%20%C2%B7%20Wine%20Varietal%20-%20%EB%A9%94%EB%A5%BC%EB%A1%9C%20vs%20%EC%B9%B4%EB%B2%A0%EB%A5%B4%EB%84%A4%20%ED%94%84%EB%9E%91%20%2835%2C000%EC%9B%90%29' },
+      { mo:0, day:9, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F9%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
+      { mo:0, day:16, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F16%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
+      { mo:0, day:23, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F23%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
+      { mo:0, day:30, h:20, m:0, icon:'🥂', cat:'Wine Party', title:'30·40 Wine Party', desc:'30·40을 위한 편안한 토요일 와인 소셜 파티', tag:'만 35~45세', price:50000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F30%28%ED%86%A0%29%2020%3A00%20%C2%B7%2030%C2%B740%20Wine%20Party%20%2850%2C000%EC%9B%90%29' },
+      { mo:0, day:15, h:20, m:0, icon:'🍾', cat:'Wine Party', title:'Wine Party', desc:'편하게 어울리는 와인 소셜 파티', tag:'만 25~34세', price:29000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F15%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2829%2C000%EC%9B%90%29' },
+      { mo:0, day:29, h:20, m:0, icon:'🍾', cat:'Wine Party', title:'Wine Party', desc:'편하게 어울리는 와인 소셜 파티', tag:'만 25~34세', price:29000, form:PARTY_FORM+'?usp=pp_url&entry.351594491=1%2F29%28%EA%B8%88%29%2020%3A00%20%C2%B7%20Wine%20Party%20%2829%2C000%EC%9B%90%29' },
     ];
 
     function eventDate(e){ return new Date(YEAR, e.mo, e.day, e.h, e.m); }
@@ -502,24 +495,7 @@
 
     function isParty(e){ return e.cat === 'Wine Party'; }
 
-    // 얼리버드: 한국 시간 기준 from 이상 ~ until 미만에만 할인가 (테스트: 주소 뒤 ?now=2026-12-27T23:59:00%2B09:00)
-    function nowMs(){
-      var q = location.search.match(/[?&]now=([^&]+)/);
-      return q ? Date.parse(decodeURIComponent(q[1])) : Date.now();
-    }
-    function earlyOn(e){
-      if(!e || !e.early) return false;
-      var t = nowMs();
-      return t >= Date.parse(e.early.from) && t < Date.parse(e.early.until);
-    }
-    window.wsEarlyPrice = function(session){
-      var ev = EVENTS.filter(function(e){ return e.early && String(session).indexOf(e.early.key)===0; })[0];
-      return (ev && earlyOn(ev)) ? ev.early.price : null;
-    };
-    function priceLabel(e){
-      if(earlyOn(e)) return '<s style="opacity:.55">'+e.price.toLocaleString('ko-KR')+'원</s> <b>얼리버드 '+e.early.price.toLocaleString('ko-KR')+'원</b> · 12/27(일) 자정까지';
-      return e.price.toLocaleString('ko-KR')+'원';
-    }
+    function priceLabel(e){ return e.price.toLocaleString('ko-KR')+'원'; }
 
     function cardHtml(x, now){
       var e = x.e, dt = x.dt;
@@ -547,6 +523,8 @@
       var partyHost = document.getElementById('sessionListParty');
       var tastingLede = document.getElementById('sessionsLedeTasting');
       var partyLede = document.getElementById('sessionsLedeParty');
+      var host3040 = document.getElementById('sessionList3040');
+      var lede3040 = document.getElementById('sessionsLede3040');
       if(!tastingHost || !partyHost) return;
       var now = new Date();
       var upcoming = EVENTS
@@ -572,6 +550,14 @@
       if(partyLede) partyLede.textContent = parties.length
         ? '가까운 순서 · 앞으로 '+parties.filter(function(x){ return !x.e.closed; }).length+'개 파티'
         : '현재 신청 가능한 파티가 없어요.';
+
+      if(host3040){
+        var p3040 = parties.filter(function(x){ return /30·40/.test(x.e.title); });
+        host3040.innerHTML = p3040.length
+          ? p3040.map(function(x){ return cardHtml(x, now); }).join('')
+          : '<div class="empty-note">다음 30·40 Wine Party 일정은 곧 업데이트할게요 🥂</div>';
+        if(lede3040) lede3040.textContent = p3040.length ? '가까운 순서 · 앞으로 '+p3040.length+'개 파티' : '';
+      }
     }
 
     renderSessions();
@@ -610,7 +596,7 @@
     document.addEventListener('click', function(e){
       var a = e.target && e.target.closest ? e.target.closest('a[href*="docs.google.com/forms"]') : null;
       if (!a) return;
-      var isParty = a.href.indexOf('1FAIpQLSc7SZ9op3') > -1 || a.href.indexOf('1FAIpQLSfB0rzzq') > -1 || a.href.indexOf('1FAIpQLSciL7kY') > -1;
+      var isParty = a.href.indexOf('1FAIpQLSciL7kY') > -1;
       var lines = (a.innerText || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
       var label = lines.length > 2 ? (lines[0] + ' ' + lines[2]) : (lines[0] || '신청 폼');
       var params = {
@@ -742,10 +728,9 @@
     <div id="apStepForm" data-step hidden>
       <button type="button" class="ap-back" data-to="Guide">← 안내 다시 보기</button>
       <div class="ap-tag" id="apFormTag"></div>
-      <div class="ap-one" id="apSgNote" hidden>만 34~45세 대상 · 함께 오는 친구도 같은 나이대</div>
+      <div class="ap-one" id="apSgNote" hidden>30대 회차 만 30~39세 · 40대 회차 만 40~45세 · 함께 오는 친구도 같은 회차 나이</div>
       <div class="ap-one" id="apPartyNote" hidden>Wine Party는 만 25~34세 대상이에요</div>
       <div class="ap-one" id="ap3040Note" hidden>만 35~45세 대상 · 입장 시 신분증과 명함 또는 사원증 확인 필수</div>
-      <div class="ap-one" id="apCdNote" hidden>만 30~45세 대상 · 새벽 1시 종료 · 입장 시 신분증과 명함 또는 사원증 확인 필수</div>
       <div data-person="f"></div>
       <div class="ap-field">
         <span class="ap-label">참가 인원</span>
@@ -819,7 +804,7 @@
         job: true, memo: false, seats: true, sg: true,
         countMap: { '1명':'혼자 (1명)', '2명':'같은 성별 친구와 2명' },
         confirmText: '미혼이며 진행 규칙을 지키겠습니다 · 서로 선택 시 연락처 전달에 동의합니다 · 취소·환불 규정을 확인했습니다',
-        years: [1981, 1992]
+        years: [1981, 1996]
       }
     };
     var FORM_LIST = [FORMS.party, FORMS.tasting, FORMS.sogaeting];
@@ -880,8 +865,6 @@
       return typeof v === 'number' ? v : null;
     }
     function priceOf(session){
-      var eb = window.wsEarlyPrice ? window.wsEarlyPrice(session) : null;
-      if(eb) return eb.toLocaleString('ko-KR') + '원 (얼리버드)';
       var m = String(session).match(/([\d,]+)원/);
       return m ? m[1] + '원' : '';
     }
@@ -982,7 +965,7 @@
         return;
       }
       if (b.dataset.to) {
-        if (b.dataset.to === 'Form') { $('ap3040Note').hidden = !/30·40/.test($('apSession').value); $('apPartyNote').hidden = !(cur.type === 'party' && !/30·40|Countdown/.test($('apSession').value)); $('apCdNote').hidden = !/Countdown/.test($('apSession').value); }
+        if (b.dataset.to === 'Form') { $('ap3040Note').hidden = !/30·40/.test($('apSession').value); $('apPartyNote').hidden = !(cur.type === 'party' && !/30·40/.test($('apSession').value)); }
         if (b.dataset.to === 'Form') $('apFormTag').textContent = (gender === '남' ? '남성' : '여성') + ' · ' + $('apSession').value.replace(/\s*\([\d,]+원\)\s*$/, '');
         show(b.dataset.to); return;
       }
@@ -1013,7 +996,7 @@
         if (f.sg) {
           var y = parseInt(String($('fYear').value).replace(/\D/g,''), 10);
           if (y < 100) y += (y > 30 ? 1900 : 2000);
-          if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return 'Wine 소개팅은 만 34~45세 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
+          if ((y < f.years[0] || y > f.years[1]) && !ageWarned) { ageWarned = true; return 'Wine 소개팅은 만 30~45세(30대·40대 회차) 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
           if (count === '2명' && !$('apFriend').value.trim()) return '함께 오는 친구 정보를 적어 주세요.';
           var sgOk = Array.prototype.every.call(document.querySelectorAll('.ap-sg-chk'), function(c){ return c.checked; });
           if (!sgOk) return '필수 확인 사항에 모두 체크해 주세요.';
@@ -1023,12 +1006,7 @@
           if (y3 < 100) y3 += (y3 > 30 ? 1900 : 2000);
           if ((y3 < 1981 || y3 > 1991) && !ageWarned) { ageWarned = true; return '30·40 Wine Party는 만 35~45세 대상이에요(입장 시 신분증 확인). 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
         }
-        if (/Countdown/.test($('apSession').value)) {
-          var y4 = parseInt(String($('fYear').value).replace(/\D/g,''), 10);
-          if (y4 < 100) y4 += (y4 > 30 ? 1900 : 2000);
-          if ((y4 < 1981 || y4 > 1996) && !ageWarned) { ageWarned = true; return 'Countdown Party는 만 30~45세 대상이에요(입장 시 신분증 확인). 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
-        }
-        if (f.type === 'party' && !/30·40|Countdown/.test($('apSession').value)) {
+        if (f.type === 'party' && !/30·40/.test($('apSession').value)) {
           var y2 = parseInt(String($('fYear').value).replace(/\D/g,''), 10);
           if (y2 < 100) y2 += (y2 > 30 ? 1900 : 2000);
           if ((y2 < 1992 || y2 > 2001) && !ageWarned) { ageWarned = true; return 'Wine Party는 만 25~34세 대상이에요. 그래도 신청하시려면 한 번 더 눌러 주세요.'; }
