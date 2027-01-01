@@ -17,7 +17,8 @@
     try {
       var v = new URL(href, location.href).searchParams.get(SESSION_FIELD) || '';
       var m = v.match(/^(\d{1,2}\/\d{1,2})\(/);
-      return m ? m[1] : '';
+      // 같은 날 파티와 소개팅이 있으면 소개팅은 시트 key 앞에 'sg:'를 붙여 따로 셉니다(예: sg:1/23).
+      return m ? (/소개팅/.test(v) ? 'sg:' : '') + m[1] : '';
     } catch (e) { return ''; }
   }
   function num(c) {

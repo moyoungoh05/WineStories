@@ -933,7 +933,7 @@
     // 남은 자리 (seats.js가 시트에서 읽은 숫자). 모르면 null → 신청 가능으로 처리
     function seatsLeft(g){
       if (!cur || !cur.seats || !window.wsSeatMap) return null;
-      var m = String($('apSession').value).match(/^(\d{1,2}\/\d{1,2})\(/), x = m && window.wsSeatMap[m[1]];
+      var sv = String($('apSession').value), m = sv.match(/^(\d{1,2}\/\d{1,2})\(/), x = m && window.wsSeatMap[(/소개팅/.test(sv) ? 'sg:' : '') + m[1]];
       if (!x) return null;
       var v = g === '남' ? x.m : x.f;
       return typeof v === 'number' ? v : null;
